@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>논문·특허 · BPDL</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="page-hero"><div class="wrap">
+ <h1>논문 · 특허</h1>
+ <p id="pub-sum">학술지 논문과 특허 목록입니다.</p>
+</div></div>
+
+<section><div class="wrap">
+ <div class="grid g2">
+  <div class="chart"><h3>학술지 논문 (5년 단위)</h3><canvas id="c-pub"></canvas></div>
+  <div class="chart"><h3>특허</h3><canvas id="c-pat"></canvas></div>
+ </div>
+</div></section>
+
+<section id="papers"><div class="wrap">
+ <h2>학술지 논문</h2>
+ <div class="filters" id="filters"></div>
+ <ol class="pubs" id="pubs"></ol>
+</div></section>
+
+<section id="patents"><div class="wrap">
+ <h2>특허</h2>
+ <div class="scroll" style="margin-top:16px"><table id="pat"></table></div>
+</div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+const ACC='#a3001b', GRAY='#b9b3a8';
+const bin5=y=>{const b=Math.floor((+y)/5)*5; return `${b}–${String(b+4).slice(2)}`};
+Chart.defaults.font.family='Pretendard, system-ui, sans-serif'; Chart.defaults.color='#5b616e';
+
+Promise.all([load('papers'),load('patents')]).then(([papers,patents])=>{
+  const sci=papers.filter(p=>p.type==='SCI').length;
+  document.getElementById('pub-sum').textContent=`SCI(E) 학술지 ${sci}편, 국내 학술지 ${papers.length-sci}편, 특허 ${patents.length}건`;
+  const pb=[...new Set(papers.map(p=>bin5(p.year)))].sort();
+  new Chart(document.getElementById('c-pub'),{type:'bar',data:{labels:pb,datasets:[['SCI','SCI(E)',ACC],['KCI','국내 학술지',GRAY]].map(([t,l,c])=>({label:l,data:pb.map(b=>papers.filter(p=>p.type===t&&bin5(p.year)===b).length),backgroundColor:c,borderRadius:3}))},options:{plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{precision:0}}}}});
+  const pk=['국내출원','국내등록','국제출원','국제등록'];
+  new Chart(document.getElementById('c-pat'),{type:'bar',data:{labels:pk,datasets:[{data:pk.map(k=>patents.filter(p=>p.kind===k).length),backgroundColor:[GRAY,ACC,GRAY,ACC],borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{precision:0}},y:{grid:{display:false}}}}});
+
+  const sorted=[...papers].sort((a,b)=>b.year-a.year);
+  const groups=[['전체',()=>true],['2020–',p=>p.year>=2020],['2010–2019',p=>p.year>=2010&&p.year<2020],['–2009',p=>p.year<2010],['국내 학술지',p=>p.type==='KCI']];
+  const show=i=>{
+    document.querySelectorAll('#filters button').forEach((b,j)=>b.classList.toggle('on',i===j));
+    document.getElementById('pubs').innerHTML=sorted.filter(groups[i][1]).map(p=>`<li><span class="y">${esc(p.year)}</span>${esc(p.citation)}${p.cover==='Y'?'<span class="cover">표지논문</span>':''}</li>`).join('');
+  };
+  document.getElementById('filters').innerHTML=groups.map((g,i)=>`<button type="button" data-i="${i}">${g[0]}</button>`).join('');
+  document.getElementById('filters').addEventListener('click',e=>{ if(e.target.dataset.i) show(+e.target.dataset.i) });
+  show(1);
+  document.getElementById('pat').innerHTML='<tr><th>구분</th><th>국가</th><th>일자</th><th>번호</th><th>명칭</th></tr>'+patents.map(p=>`<tr><td>${esc(p.kind)}</td><td>${esc(p.country)}</td><td>${esc(p.date)}</td><td>${esc(p.number)}</td><td>${esc(p.title)}</td></tr>`).join('');
+}).catch(e=>{ console.error(e); document.getElementById('pubs').textContent='데이터를 불러오지 못했습니다.' });
+</script>
+</body>
+</html>

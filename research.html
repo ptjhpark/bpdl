@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연구 · BPDL</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="page-hero"><div class="wrap">
+ <h1>연구</h1>
+ <p>진동·충격 제어가 중심이고, 피킹 메커니즘과 AI 비전은 그 응용입니다. 각 분야에서 학생이 실제로 하는 일도 함께 적었습니다.</p>
+</div></div>
+
+<main class="wrap">
+ <div class="topic" id="core">
+  <h2>비선형 강성 기반 진동·충격 제어</h2>
+  <div>
+   <p>무게는 단단히 받치면서 진동에는 부드럽게 반응하는 구조를 만들면, 바닥이나 축의 진동이 장비로 거의 전달되지 않습니다. 이런 성질을 준영강성(Quasi-Zero Stiffness, QZS)이라고 합니다. 연구실은 QZS 구조를 설계하고, 직접 만든 시험기로 성능을 확인합니다.</p>
+   <div class="todo"><h4>이런 걸 하게 됩니다</h4><ul>
+    <li>스프링·링크 구조의 힘-변위 특성 해석과 설계</li>
+    <li>시험 지그 설계, 3D 프린팅 시제품 제작</li>
+    <li>가진·비틀림·충격 시험으로 데이터 측정</li>
+    <li>해석 결과와 실험 결과 비교</li>
+   </ul></div>
+   <div class="sub"><h4>병진 진동 — 3축 제진 마운트 <span class="status">진행 중</span></h4><p>가전제품 진동을 세 방향 모두에서 줄이는 마운트를 설계합니다. 유지보수까지 고려한 구조를 목표로 합니다. (LG전자 과제)</p></div>
+   <div class="sub"><h4>회전 진동 — 비틀림 제진 <span class="status">진행 중</span></h4><p>회전축에서 생기는 비틀림 진동을 줄이는 구조를 설계하고 토크 시험으로 검증합니다.</p></div>
+   <div class="sub"><h4>충격 — 완충기 설계 <span class="status">진행 중</span></h4><p>충격이 들어오는 동안 힘을 일정하게 유지해 최대 하중을 낮추는 완충기를 연구합니다.</p></div>
+   <div class="chips" data-members="core"></div>
+  </div>
+ </div>
+
+ <div class="topic" id="hand">
+  <h2>피킹 메커니즘</h2>
+  <div>
+   <p>강성 설계는 물체를 집을 때도 중요합니다. 너무 단단하면 대상이 손상되고, 너무 무르면 집지 못합니다. 연구실은 고무막의 강성을 이용해 미생물 콜로니처럼 연약한 대상을 집는 팁을 개발했습니다.</p>
+   <div class="todo"><h4>이런 걸 하게 됩니다</h4><ul>
+    <li>고무막 팁 설계와 제작, 접촉 압력 측정</li>
+    <li>피킹 성공률 실험과 개선</li>
+   </ul></div>
+   <div class="sub"><h4>바이오팩토리 피킹 팁 <span class="status done">완료</span></h4><p>고속 세포 피킹 로봇용 팁 모듈을 개발했습니다. (국산화 과제 참여)</p></div>
+   <div class="sub"><h4>로봇핸드 · 로봇팔 <span class="status early">시작 단계</span></h4><p>센서 14개가 들어간 로봇핸드와 6자유도 로봇팔로 연구를 시작하고 있습니다. 초기 멤버로 방향을 함께 정할 수 있습니다.</p></div>
+   <div class="chips" data-members="hand"></div>
+  </div>
+ </div>
+
+ <div class="topic" id="brain">
+  <h2>AI 비전 · 데이터 기반 설계</h2>
+  <div>
+   <p>피킹 로봇이 대상을 찾으려면 눈이 필요하고, 실험이 비싼 설계 문제에는 적은 데이터로 예측하는 방법이 필요합니다. 연구실은 두 문제를 AI로 풉니다.</p>
+   <div class="todo"><h4>이런 걸 하게 됩니다</h4><ul>
+    <li>콜로니 이미지 수집, 라벨링, 인식 모델 학습</li>
+    <li>시뮬레이션 데이터로 학습한 모델을 실험 데이터에 맞추는 전이학습</li>
+   </ul></div>
+   <div class="sub"><h4>AI 비전 미생물 인식 <span class="status">진행 중</span></h4><p>피킹 대상 콜로니를 영상에서 찾아 위치를 알려 주는 인식 모델을 개발합니다.</p></div>
+   <div class="sub"><h4>시뮬레이션 기반 전이학습 <span class="status done">논문 게재</span></h4><p>적은 실험 데이터로 물리 실험 결과를 예측하는 방법을 제안했습니다. (Mathematics, 2025)</p></div>
+   <div class="sub"><h4>LLM 기반 로봇 제어 <span class="status early">탐색 단계</span></h4><p>언어 모델로 기계 시스템을 구동하는 방법을 탐색하고 있습니다.</p></div>
+   <div class="chips" data-members="brain"></div>
+  </div>
+ </div>
+
+ <div class="topic" id="equipment">
+  <h2>장비</h2>
+  <div>
+   <p>설계한 구조는 연구실 장비로 바로 만들고 시험합니다.</p>
+   <div class="scroll" style="margin-top:16px"><table>
+    <tr><th>장비</th><th>용도</th></tr>
+    <tr><td>가진 시험기</td><td>병진 진동 전달률 측정</td></tr>
+    <tr><td>비틀림(토크) 시험기</td><td>회전 진동, 비틀림 강성 측정</td></tr>
+    <tr><td>충격 시험기</td><td>완충기 충격 시험 (도입 중)</td></tr>
+    <tr><td>임팩트 시험기</td><td>충격 하중 측정</td></tr>
+    <tr><td>푸시풀 시험기</td><td>힘-변위 특성 측정</td></tr>
+    <tr><td>3D 프린터</td><td>시제품, 시험 지그 제작</td></tr>
+    <tr><td>6자유도 로봇팔</td><td>피킹·매니퓰레이션 실험</td></tr>
+    <tr><td>로봇핸드 (센서 14개)</td><td>파지 실험</td></tr>
+   </table></div>
+  </div>
+ </div>
+
+ <div class="topic" id="past">
+  <h2>과거 연구</h2>
+  <div><p class="muted">초음파 나노버블 생성과 환경·에너지 응용 · 생체모방 분절 로봇 · 구조색 센서 · 미세조류 기반 방사성 물질 흡착 · 자동차 부품 소음/진동 최적설계 · 광디스크·HDD 액추에이터 · 이송 연속체 진동 제어</p></div>
+ </div>
+</main>
+
+<script src="assets/site.js"></script>
+<script>
+load('members').then(ms=>{
+  document.querySelectorAll('[data-members]').forEach(el=>{
+    const list=ms.filter(m=>m.pillar===el.dataset.members);
+    el.innerHTML=list.length?'<span class="small muted" style="align-self:center">참여 구성원</span>'+list.map(m=>`<a class="chip" href="people.html">${esc(m.name)}</a>`).join(''):'';
+  });
+});
+</script>
+</body>
+</html>
