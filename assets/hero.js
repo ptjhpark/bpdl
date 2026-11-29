@@ -29,6 +29,8 @@
     ctx.lineTo(x2,y2);ctx.stroke();
   }
   const text=(s,x,y,c=W(.7),size=11,al='center')=>{ctx.fillStyle=c;ctx.font=`500 ${size}px Pretendard,sans-serif`;ctx.textAlign=al;ctx.fillText(s,x,y)};
+  // 기호(m, k, θ 등)는 수식처럼 기울임 세리프로
+  const sym=(s,x,y,c=W(.85),size=14,al='center')=>{ctx.fillStyle=c;ctx.font=`italic 500 ${size}px 'Times New Roman',serif`;ctx.textAlign=al;ctx.fillText(s,x,y)};
   function trace(x,y,wd,ht,fns,t,label){ // 최근 3초 파형
     ctx.strokeStyle=W(.15);ctx.lineWidth=1;ctx.strokeRect(x,y,wd,ht);
     fns.forEach(([f,c])=>{ctx.strokeStyle=c;ctx.lineWidth=1.4;ctx.beginPath();
@@ -37,7 +39,7 @@
   }
 
   const SCENES=[
-   {t:'준영강성(QZS) 제진 마운트', s:'바닥 진동이 위 장비로 거의 전달되지 않습니다', draw(t){
+   {t:'준영강성(QZS) 제진 마운트', s:'양강성 kᵥ와 음강성 kₕ를 조합해 평형점의 동강성을 0에 가깝게 → 전달률 감소', draw(t){
      const f=1.4, fl=Math.sin(TAU*f*t), out=0.08*Math.sin(TAU*f*t-0.6);
      const gy=250+9*fl, py=118+9*out;
      ctx.strokeStyle=W(.35);ctx.lineWidth=1;for(let x=40;x<360;x+=12) line(x,gy+4,x-8,gy+14,W(.25),1);
@@ -47,25 +49,30 @@
      spring(200,gy,jx,jy,7,9);
      spring(80,165+9*fl,jx,jy,5,6,RED); spring(320,165+9*fl,jx,jy,5,6,RED);
      ctx.fillStyle='rgba(255,255,255,.08)';ctx.strokeStyle=W(.8);ctx.lineWidth=1.6;ctx.fillRect(140,py,120,50);ctx.strokeRect(140,py,120,50);
-     text('장비',200,py+30,W(.8),12);
-     text('바닥 진동',360,gy+30,W(.6),11,'right');
-     trace(270,22,110,46,[[x=>Math.sin(TAU*f*x),W(.45)],[x=>0.08*Math.sin(TAU*f*x-0.6),RED]],t,'입력 / 전달');
+     sym('m',200,py+31,W(.9),18);
+     sym('x(t)',266,py+12,RED,13,'left');
+     sym('y(t)',360,gy+30,W(.7),13,'right');
+     sym('kᵥ',214,gy-30,W(.8),13,'left'); sym('kₕ',112,142,RED,13); sym('kₕ',300,142,RED,13);
+     trace(270,22,110,46,[[x=>Math.sin(TAU*f*x),W(.45)],[x=>0.08*Math.sin(TAU*f*x-0.6),RED]],t,'y(t) / x(t)');
    }},
-   {t:'비틀림 진동 제진', s:'회전축의 비틀림 진동을 줄이는 구조를 설계하고 토크 시험으로 검증합니다', draw(t){
+   {t:'비틀림 진동 제진', s:'비틀림 강성 kₜ·감쇠 cₜ 설계로 θ₂ 진폭을 줄이고, 토크 시험으로 검증합니다', draw(t){
      const y=160, base=TAU*0.35*t, thA=base+0.9*Math.sin(TAU*1.1*t), thB=base+0.1*Math.sin(TAU*1.1*t-0.8);
      ctx.fillStyle='rgba(255,255,255,.06)';ctx.strokeStyle=W(.6);ctx.lineWidth=1.5;ctx.fillRect(20,y-28,46,56);ctx.strokeRect(20,y-28,46,56);
      text('모터',43,y+44,W(.55),11);
      line(66,y,370,y,W(.7),5);
-     [[150,thA,W(.8),'가진 측'],[290,thB,RED,'제진 후']].forEach(([x,th,c,lb])=>{
+     [[150,thA,W(.8),'J₁, θ₁'],[290,thB,RED,'J₂, θ₂']].forEach(([x,th,c,lb])=>{
        ctx.strokeStyle=c;ctx.lineWidth=1.8;ctx.beginPath();ctx.ellipse(x,y,16,64,0,0,TAU);ctx.stroke();
        for(let k=0;k<4;k++){const a=th+k*TAU/4,s=Math.sin(a);if(s<0)continue;const px=x+16*s*0.9,py=y-64*Math.cos(a);
          ctx.fillStyle=c;ctx.beginPath();ctx.arc(px,py,3.2,0,TAU);ctx.fill()}
-       text(lb,x,y-76,c===RED?RED:W(.6),11);
+       sym(lb,x,y-76,c===RED?RED:W(.75),13);
      });
-     spring(290,y+64,290,y+110,4,6,W(.5)); line(270,y+112,310,y+112,W(.5),1.5);
-     trace(270,22,110,46,[[x=>Math.sin(TAU*1.1*x),W(.45)],[x=>0.11*Math.sin(TAU*1.1*x-0.8),RED]],t,'비틀림 각');
+     // 감쇠기(대시포트) 기호
+     line(290,y+64,290,y+92,W(.55),1.5); line(280,y+92,300,y+92,W(.55),1.5);
+     line(276,y+84,276,y+104,W(.55),1.5); line(304,y+84,304,y+104,W(.55),1.5); line(276,y+104,304,y+104,W(.55),1.5);
+     line(290,y+104,290,y+112,W(.55),1.5); line(270,y+112,310,y+112,W(.55),1.5); sym('cₜ',306,y+94,W(.7),12,'left'); sym('kₜ',220,y-8,W(.7),12);
+     trace(270,22,110,46,[[x=>Math.sin(TAU*1.1*x),W(.45)],[x=>0.11*Math.sin(TAU*1.1*x-0.8),RED]],t,'θ₁ / θ₂');
    }},
-   {t:'충격 완충기', s:'충격 동안 힘을 일정하게 유지해 최대 하중을 낮춥니다', draw(t){
+   {t:'충격 완충기', s:'스트로크 동안 반력 F를 일정하게 유지 → 같은 에너지를 흡수하면서 Fₘₐₓ를 최소화', draw(t){
      const S=46, top=40, contact=150;
      let yb, p=0, phase;
      if(t<1){phase=0;yb=top}
@@ -76,7 +83,7 @@
      else {phase=5;yb=top}
      const comp=Math.max(0,yb-contact);
      ctx.fillStyle='rgba(255,255,255,.1)';ctx.strokeStyle=W(.85);ctx.lineWidth=1.6;ctx.fillRect(110,yb-40,80,40);ctx.strokeRect(110,yb-40,80,40);
-     text('질량',150,yb-16,W(.85),12);
+     sym('m',150,yb-14,W(.9),18); if(phase===1) sym('v₀ ↓',198,yb-14,W(.7),12,'left');
      const by=contact+comp; // 완충기 윗면
      line(120,by,180,by,W(.8),2);
      ctx.strokeStyle=RED;ctx.lineWidth=1.6;ctx.strokeRect(118,by,64,250-by);
@@ -84,14 +91,13 @@
      line(80,250,220,250,W(.7),2); for(let x=86;x<220;x+=12) line(x,254,x-8,264,W(.25),1);
      // 힘-시간 그래프
      const gx=240,gy=90,gw=140,gh=110; line(gx,gy+gh,gx+gw,gy+gh,W(.4),1); line(gx,gy,gx,gy+gh,W(.4),1);
-     text('힘',gx-4,gy-6,W(.55),10,'left'); text('시간',gx+gw,gy+gh+14,W(.55),10,'right');
-     ctx.setLineDash([4,4]); ctx.strokeStyle=W(.3); ctx.beginPath();
+     sym('F',gx-4,gy-6,W(.7),13,'left'); sym('t',gx+gw,gy+gh+16,W(.7),13,'right');     ctx.setLineDash([4,4]); ctx.strokeStyle=W(.3); ctx.beginPath();
      for(let i=0;i<=gw;i+=2){const q=i/gw,v=Math.sin(Math.PI*q);i?ctx.lineTo(gx+i,gy+gh-v*gh*0.95):ctx.moveTo(gx+i,gy+gh)} ctx.stroke(); ctx.setLineDash([]);
-     text('일반 완충기',gx+gw/2,gy+6,W(.45),10);
+     text('선형 스프링',gx+gw/2,gy+6,W(.45),10);
      const prog=phase<2?0:phase===2?p:1;
      ctx.strokeStyle=RED;ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(gx,gy+gh);
      for(let i=0;i<=gw*prog;i+=2){const q=i/gw,v=Math.min(1,q/0.1)*(q>0.92?(1-q)/0.08:1)*0.62;ctx.lineTo(gx+i,gy+gh-v*gh)} ctx.stroke();
-     if(prog>0.3) text('힘이 일정한 구간',gx+gw/2,gy+gh-0.62*gh-8,RED,10);
+     if(prog>0.3) sym('F ≈ const',gx+gw/2,gy+gh-0.62*gh-8,RED,12);
    }},
    {t:'콜로니 인식과 피킹', s:'AI 비전으로 콜로니를 찾고, 고무막 팁으로 손상 없이 집어 옮깁니다', draw(t){
      const cols=[[140,232],[175,246],[205,226],[238,242],[262,228],[160,214],[226,212],[118,246]];
