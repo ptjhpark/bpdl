@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ATS와 함께 고무막 강성 피킹 팁과 콜로니 인식 모델을 연구합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BPDL · 서강대학교 이승엽 교수 연구실">
+<meta property="og:title" content="ATS · 콜로니 피킹 팁 · 비전 인식 · BPDL">
+<meta property="og:description" content="ATS와 함께 고무막 강성 피킹 팁과 콜로니 인식 모델을 연구합니다.">
+<meta property="og:url" content="https://ptjhpark.github.io/bpdl/project-ats.html">
+<meta property="og:image" content="https://ptjhpark.github.io/bpdl/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+<title>ATS · 콜로니 피킹 팁 · 비전 인식 · BPDL</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="page-hero"><div class="wrap">
+ <p class="crumb"><a href="research.html#projects">연구 · 진행 중인 과제</a></p>
+ <h1>ATS · 콜로니 피킹 팁 · 비전 인식</h1>
+ <p>연약한 미생물 콜로니를 찾아내고, 손상 없이 집는 피킹 자동화 기술을 개발합니다.</p>
+</div></div>
+<main class="wrap">
+ <div class="topic">
+  <h2>배경 · 목표</h2>
+  <div>
+   <p>미생물 연구와 바이오 공정에서는 배지 위의 수많은 콜로니 중 필요한 것을 골라 옮기는 피킹 작업을 반복합니다. 사람이 하면 느리고 결과가 사람마다 달라집니다. 이를 자동화하려면 어떤 콜로니를 집을지 찾는 <b>눈</b>과, 연약한 콜로니와 배지를 손상 없이 집는 <b>손끝</b>이 함께 필요합니다.</p>
+   <p><b>목표:</b> 고무막의 강성을 이용한 피킹 팁을 설계하고, 영상에서 피킹할 콜로니를 찾아 위치를 알려 주는 인식 모델을 개발하는 것입니다.</p>
+  </div>
+ </div>
+ <div class="topic">
+  <h2>방법 · 원리</h2>
+  <div>
+   <figure class="fig"><svg viewBox="0 0 640 110" role="img"><rect x="10.0" y="20" width="135.5" height="70" rx="10" fill="#fff" stroke="#cfcac0" stroke-width="1.5"/><text x="77.75" y="49.0" font-size="14" fill="#1a1d23" text-anchor="middle" font-weight="700">배지 영상 촬영</text><text x="77.75" y="69.0" font-size="12" fill="#5b616e" text-anchor="middle" font-weight="500">카메라</text><path d="M148.5 55H160.5" stroke="#5b616e" stroke-width="1.6"/><path d="M159.5 50L168.5 55L159.5 60" fill="none" stroke="#5b616e" stroke-width="1.6"/><rect x="171.5" y="20" width="135.5" height="70" rx="10" fill="#fff5f6" stroke="#a3001b" stroke-width="1.5"/><text x="239.25" y="49.0" font-size="14" fill="#1a1d23" text-anchor="middle" font-weight="700">콜로니 인식</text><text x="239.25" y="69.0" font-size="12" fill="#5b616e" text-anchor="middle" font-weight="500">AI 비전 모델</text><path d="M310.0 55H322.0" stroke="#5b616e" stroke-width="1.6"/><path d="M321.0 50L330.0 55L321.0 60" fill="none" stroke="#5b616e" stroke-width="1.6"/><rect x="333.0" y="20" width="135.5" height="70" rx="10" fill="#fff" stroke="#cfcac0" stroke-width="1.5"/><text x="400.75" y="49.0" font-size="14" fill="#1a1d23" text-anchor="middle" font-weight="700">위치 지령</text><text x="400.75" y="69.0" font-size="12" fill="#5b616e" text-anchor="middle" font-weight="500">로봇 이동</text><path d="M471.5 55H483.5" stroke="#5b616e" stroke-width="1.6"/><path d="M482.5 50L491.5 55L482.5 60" fill="none" stroke="#5b616e" stroke-width="1.6"/><rect x="494.5" y="20" width="135.5" height="70" rx="10" fill="#fff5f6" stroke="#a3001b" stroke-width="1.5"/><text x="562.25" y="49.0" font-size="14" fill="#1a1d23" text-anchor="middle" font-weight="700">고무막 피킹 팁</text><text x="562.25" y="69.0" font-size="12" fill="#5b616e" text-anchor="middle" font-weight="500">강성 설계</text></svg><figcaption>피킹 자동화 흐름. 이 과제에서 연구실은 콜로니 인식과 피킹 팁을 맡습니다.</figcaption></figure>
+   <figure class="fig"><svg viewBox="0 0 640 240" role="img" aria-label="고무막 피킹 팁 개념도"><rect x="40" y="170" width="250" height="30" fill="#f2f0eb" stroke="#1a1d23" stroke-width="1.5"/><text x="165" y="222" font-size="12" fill="#5b616e" text-anchor="middle" font-weight="500">배지</text><ellipse cx="165" cy="170" rx="16" ry="7" fill="#e8d9a8" stroke="#5b616e"/><text x="205" y="163" font-size="12" fill="#5b616e" text-anchor="start" font-weight="500">콜로니</text><path d="M140 60V140M190 60V140" stroke="#1a1d23" stroke-width="2.5"/><path d="M140 140 Q165 172 190 140" fill="none" stroke="#a3001b" stroke-width="3"/><text x="200" y="112" font-size="13" fill="#a3001b" text-anchor="start" font-weight="700">고무막</text><path d="M165 30v20" stroke="#5b616e" stroke-width="1.6"/><path d="M160 42l5 8 5-8" fill="none" stroke="#5b616e" stroke-width="1.6"/><text x="470" y="95" font-size="13" fill="#1a1d23" text-anchor="middle" font-weight="500">막이 너무 단단하면 → 콜로니·배지 손상</text><text x="470" y="125" font-size="13" fill="#1a1d23" text-anchor="middle" font-weight="500">막이 너무 무르면 → 집지 못함</text><text x="470" y="160" font-size="13" fill="#a3001b" text-anchor="middle" font-weight="700">→ 막의 강성을 설계해 그 사이를 찾음</text></svg><figcaption>고무막 피킹 팁 개념도. 실제 팁의 형상·치수와는 다릅니다.</figcaption></figure>
+   <div class="sub"><h4>피킹 팁 — <a href="research.html#core">비선형 강성 · 구조 설계</a></h4><p>막의 강성을 설계하고 접촉 압력을 측정해 피킹 성공률을 높입니다.</p></div>
+   <div class="sub"><h4>콜로니 인식 — <a href="research.html#vision">AI 비전</a></h4><p>배지 이미지를 모으고 라벨링해 인식 모델을 학습시키고, 실제 장비 영상에서 성능을 검증합니다.</p></div>
+  </div>
+ </div>
+
+ <div class="topic">
+  <h2>참여자 · 성과</h2>
+  <div>
+   <div class="chips" data-project="ats"></div>
+   <p class="muted" style="margin-top:14px">과제를 진행하고 있습니다. 공개 가능한 결과와 논문·특허는 과제 종료 후 이 페이지에 추가합니다.</p>
+   <p style="margin-top:18px"><a class="more" href="research.html#projects">다른 과제 보기 →</a></p>
+  </div>
+ </div>
+</main>
+<script src="assets/site.js"></script>
+<script>
+load('members').then(ms=>document.querySelectorAll('[data-project]').forEach(el=>{
+  const list=ms.filter(m=>(m.projects||'').split(';').includes(el.dataset.project));
+  el.innerHTML=list.length?'<span class="small muted" style="align-self:center">참여</span>'+list.map(m=>`<a class="chip" href="people.html">${esc(m.name)}</a>`).join(''):'';
+}));
+</script>
+</body>
+</html>

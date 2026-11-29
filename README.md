@@ -10,6 +10,7 @@
 | `research.html` | 연구 분야, 장비, 과거 연구 |
 | `people.html` | 교수, 구성원, 졸업생 진로 |
 | `pubs.html` | 논문(연도 필터), 특허 |
+| `project-lg.html`, `project-ats.html`, `project-midbar.html` | 진행 중인 과제별 상세 (배경·목표, 원리도, 참여자). 참여자는 시트 members의 `projects` 칸으로 자동 표시 |
 | `join.html` | 지원 안내, 지원서 링크, 개인정보 안내 |
 
 ## 내용 고치는 법
