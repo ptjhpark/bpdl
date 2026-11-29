@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="비선형 강성(QZS) 진동·충격 제어, 로봇, AI 비전을 연구합니다. 대학원·학부연구생 모집, 등록금 전액 지원.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BPDL · 서강대학교 이승엽 교수 연구실">
+<meta property="og:title" content="BPDL · 서강대학교 기계공학과 이승엽 교수 연구실">
+<meta property="og:description" content="비선형 강성(QZS) 진동·충격 제어, 로봇, AI 비전을 연구합니다. 대학원·학부연구생 모집, 등록금 전액 지원.">
+<meta property="og:url" content="https://ptjhpark.github.io/bpdl/">
+<meta property="og:image" content="https://ptjhpark.github.io/bpdl/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
 <title>BPDL · 서강대학교 기계공학과 이승엽 교수 연구실</title>
-<meta name="description" content="서강대학교 기계공학과 이승엽 교수 연구실(Biomimetics & Physical AI Device Lab). 비선형 강성(QZS) 진동·충격 제어, 피킹 메커니즘, AI 비전.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -17,6 +27,7 @@
   <p class="lead">진동과 충격을 줄이는 비선형 강성(QZS) 구조를 설계하고, 직접 만든 시험기로 검증합니다. 같은 강성 설계를 물체를 집는 메커니즘과 AI 비전으로 넓혀 가고 있습니다.</p>
   <div class="btns"><a class="btn" href="research.html">연구 분야</a><a class="btn line" href="join.html">대학원 · 학부연구생 지원</a></div>
  </div></div>
+ <a class="scroll-cue" href="#stats"><span>SCROLL</span><i></i></a>
  <div class="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
 </div>
 
@@ -44,7 +55,7 @@
 
 <section id="news"><div class="wrap">
  <h2>소식</h2>
- <ul class="news" id="news"></ul>
+ <ul class="news" id="news-list"></ul>
 </div></section>
 
 
@@ -58,7 +69,8 @@ Promise.all(['papers','alumni','patents','news'].map(load)).then(([papers,alumni
   document.getElementById('stats').innerHTML=[[sci,'','SCI(E) 학술지 논문'],[alumni.length,'','석·박사 졸업생'],[pct,'%','대기업 연구개발 부서 진출'],[patents.length,'','특허 출원·등록']]
     .map(([n,s,l])=>`<div class="stat"><b data-n="${n}" data-s="${s}"></b><span>${l}</span></div>`).join('');
   watchCounts();
-  document.getElementById('news').innerHTML=news.map(n=>`<li><time>${esc(n.date)}</time><div><span class="k">${esc(n.tag)}</span><b>${esc(n.title)}</b><p>${esc(n.body)}</p></div></li>`).join('');
+  document.getElementById("news-list").innerHTML=news.map(n=>`<li><time>${esc(n.date)}</time><div>${n.photo?`<img class="ph" src="${esc(n.photo)}" alt="">`:''}<span class="k">${esc(n.tag)}</span><b>${n.link?`<a href="${esc(n.link)}">${esc(n.title)}</a>`:esc(n.title)}</b>
+    ${n.venue?`<div class="venue">${esc(n.venue)}${n.metric?` · <b>${esc(n.metric)}</b>`:''}</div>`:''}<p>${esc(n.body)}</p>${n.people?`<div class="who">${esc(n.people)}</div>`:''}</div></li>`).join('');
 }).catch(e=>{ console.error(e); document.getElementById('stats').textContent='데이터를 불러오지 못했습니다.' });
 </script>
 </body>

@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BPDL 학술지 논문과 특허 목록.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BPDL · 서강대학교 이승엽 교수 연구실">
+<meta property="og:title" content="논문·특허 · BPDL">
+<meta property="og:description" content="BPDL 학술지 논문과 특허 목록.">
+<meta property="og:url" content="https://ptjhpark.github.io/bpdl/pubs.html">
+<meta property="og:image" content="https://ptjhpark.github.io/bpdl/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
 <title>논문·특허 · BPDL</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="assets/style.css">
@@ -38,7 +49,7 @@ const ACC='#a3001b', GRAY='#b9b3a8';
 const bin5=y=>{const b=Math.floor((+y)/5)*5; return `${b}–${String(b+4).slice(2)}`};
 Chart.defaults.font.family='Pretendard, system-ui, sans-serif'; Chart.defaults.color='#5b616e';
 
-Promise.all([load('papers'),load('patents')]).then(([papers,patents])=>{
+Promise.all([load('papers'),load('patents'),load('members')]).then(([papers,patents,members])=>{
   const sci=papers.filter(p=>p.type==='SCI').length;
   document.getElementById('pub-sum').textContent=`SCI(E) 학술지 ${sci}편, 국내 학술지 ${papers.length-sci}편, 특허 ${patents.length}건`;
   const pb=[...new Set(papers.map(p=>bin5(p.year)))].sort();
@@ -47,10 +58,13 @@ Promise.all([load('papers'),load('patents')]).then(([papers,patents])=>{
   new Chart(document.getElementById('c-pat'),{type:'bar',data:{labels:pk,datasets:[{data:pk.map(k=>patents.filter(p=>p.kind===k).length),backgroundColor:[GRAY,ACC,GRAY,ACC],borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{precision:0}},y:{grid:{display:false}}}}});
 
   const sorted=[...papers].sort((a,b)=>b.year-a.year);
+  const names=[...new Set([...CONFIG.labNames,...members.map(m=>m.name_en).filter(Boolean)])].sort((a,b)=>b.length-a.length);
+  const re=new RegExp(names.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+  const cite=c=>esc(c).replace(re,m=>`<span class="me">${m}</span>`);
   const groups=[['전체',()=>true],['2020–',p=>p.year>=2020],['2010–2019',p=>p.year>=2010&&p.year<2020],['–2009',p=>p.year<2010],['국내 학술지',p=>p.type==='KCI']];
   const show=i=>{
     document.querySelectorAll('#filters button').forEach((b,j)=>b.classList.toggle('on',i===j));
-    document.getElementById('pubs').innerHTML=sorted.filter(groups[i][1]).map(p=>`<li><span class="y">${esc(p.year)}</span>${esc(p.citation)}${p.cover==='Y'?'<span class="cover">표지논문</span>':''}</li>`).join('');
+    document.getElementById('pubs').innerHTML=sorted.filter(groups[i][1]).map(p=>`<li><span class="y">${esc(p.year)}</span>${cite(p.citation)}${p.cover==='Y'?'<span class="cover">표지논문</span>':''}${p.doi?`<a class="doi" href="https://doi.org/${esc(p.doi)}">DOI</a>`:''}</li>`).join('');
   };
   document.getElementById('filters').innerHTML=groups.map((g,i)=>`<button type="button" data-i="${i}">${g[0]}</button>`).join('');
   document.getElementById('filters').addEventListener('click',e=>{ if(e.target.dataset.i) show(+e.target.dataset.i) });

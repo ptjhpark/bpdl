@@ -18,9 +18,11 @@
 |---|---|
 | 구성원 | `data/members.csv` — `group`: 연구교수 / 박사과정 / 연구원 / 석사과정 / 학부연구생, `pillar`: core / hand / brain |
 | 졸업생 | `data/alumni.csv` — `category`: 대기업 / 중견·기타 기업 / 교수·연구기관 / 해외 진학, 병역특례면 `military`=Y |
-| 논문 | `data/papers.csv` — `type`: SCI / KCI, 표지논문이면 `cover`=Y |
+| 논문 | `data/papers.csv` — `type`: SCI / KCI, 표지논문이면 `cover`=Y, `doi`를 적으면 DOI 링크가 생김 |
 | 특허 | `data/patents.csv` |
-| 소식 | `data/news.csv` (위쪽이 최신) |
+| 소식 | `data/news.csv` (위쪽이 최신) — `people`: 참여 학생, `venue`: 저널·학회, `metric`: IF·상위 %·표지논문 등, `link`, `photo`(예: `img/news/2026-06.jpg`) |
+| 논문에서 굵게 표시할 이름 | `assets/site.js`의 `labNames` (members.csv의 영문 이름은 자동 포함) |
+| 공유 미리보기 이미지 | `assets/og.png` (1200×630). 학교 주소로 옮기면 각 페이지의 `og:url`, `og:image` 주소도 바꿔야 함 |
 | 지원서 링크, 개인정보 보호책임자 | `assets/site.js` 맨 위 `CONFIG` |
 | 연구·지원 안내 문구 | 각 `.html` 파일 |
 
