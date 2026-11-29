@@ -71,12 +71,15 @@ Promise.all([load('members'),load('alumni')]).then(([members,alumni])=>{
     return `<div class="group">${g} ${list.length}명</div><div class="members">`+list.map(m=>{
       const ph=m.photo?`<img class="photo" src="${esc(m.photo)}" alt="${esc(m.name)}">`:`<div class="photo">${esc(m.name.slice(1))}</div>`;
       const tp=(m.projects||'').split(';').filter(k=>PROJECTS[k]).map(k=>PROJECTS[k]);
-      const meta=[m.since&&`${esc(m.since)} ${g==='연구교수'?'임용':'입학'}`, m.degree_bs&&`학사 ${esc(m.degree_bs)}`, m.degree_ms&&`석사 ${esc(m.degree_ms)}`, m.degree_phd&&`박사 ${esc(m.degree_phd)}`].filter(Boolean).join(' · ');
+      // 한 줄에 하나씩: 입학·임용, 그다음 받은 학위(박사→석사→학사). 학위 칸은 '학교 (연도)'
+      const cur=g==='연구교수'?'임용':g==='학부연구생'?'학부연구생 시작':`${g} 입학 · 서강대`;
+      const tl=[m.since&&[m.since,cur],...[[m.degree_phd,'박사'],[m.degree_ms,'석사'],[m.degree_bs,'학사']].filter(x=>x[0])
+        .map(([d,l])=>[(d.match(/\(([^)]*)\)/)||[])[1]||'',`${l} · ${d.replace(/\s*\([^)]*\)/,'')}`])].filter(Boolean);
       return `<div class="member">${ph}<div><h4>${esc(m.name)}<span class="en">${esc(m.name_en)}</span></h4>
         <div class="role">${esc(m.role)}${m.note?' · '+esc(m.note):''}</div>
         <div class="res">${esc(m.research)}</div>
         ${tp.length?`<div class="chips" style="margin-top:6px">${tp.map(([t,h])=>`<a class="chip" href="${h}">${t} →</a>`).join('')}</div>`:''}
-        <div class="meta">${meta}</div><div class="meta">${mailLink(m.email)}</div></div></div>`;
+        ${tl.length?`<ul class="tl mtl">${tl.map(([y,t])=>`<li><b>${esc(y)}</b><span>${esc(t)}</span></li>`).join('')}</ul>`:''}<div class="meta">${mailLink(m.email)}</div></div></div>`;
     }).join('')+'</div>';
   }).join('');
 
