@@ -94,7 +94,7 @@ a.chip:hover{color:var(--ink)}
 .member h4{margin:0;font-size:17px}
 .member .en{font-size:13px;color:var(--sub);margin-left:4px}
 .member .role{font-size:14px;color:var(--ink)}
-.member .res{font-size:14.5px;margin-top:4px}
+.member .res{font-size:14.5px;margin:4px 0 0;padding-left:16px}.member .res li{margin:2px 0}
 .member .meta{font-size:13px;color:var(--sub);margin-top:4px}
 .group{margin:40px 0 14px;font-size:15px;color:var(--sub);font-weight:700}
 
