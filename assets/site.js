@@ -5,6 +5,8 @@ const CONFIG = {
   profEmail: 'sylee [at] sogang.ac.kr',
   // 논문 목록에서 굵게 표시할 연구실 구성원 이름(영문). members.csv의 name_en도 자동으로 포함됩니다.
   labNames: ['Seung-Yop Lee','Lee, S.-Y.','S.-Y. Lee','Han-Bok Seo','Hanbok Seo','HB Seo','Soo-Young Lim','Soo-Youg Lim','Jin-Woo Cho','Tae Yoon Kim','Tae-Yoon Kim','Sang-Hyo Lee','Eun Ae Park'],
+  // 구글 시트 ID: 구성원·소식·논문·특허·졸업생을 이 시트(탭 이름 members/news/papers/patents/alumni)에서 읽습니다. 비우거나 실패하면 data/*.csv를 씁니다.
+  sheet: '1jPOGyawaImfKpOel-SnYBguKsK9FDZAm5Ri6pvQYU6o',
   data: {members:'data/members.csv', alumni:'data/alumni.csv', papers:'data/papers.csv', patents:'data/patents.csv', news:'data/news.csv'}
 };
 // 진행 중인 과제 키 → [이름, 링크]. members.csv의 projects 열에 키를 ;로 이어 적는다
@@ -29,7 +31,10 @@ function parseCSV(text){
   row.push(f); if(row.some(v=>v!=='')) rows.push(row);
   const [h,...body]=rows; return body.map(r=>Object.fromEntries(h.map((k,j)=>[k.trim(),(r[j]||'').trim()])));
 }
-const load = name => fetch(CONFIG.data[name]).then(r=>{ if(!r.ok) throw new Error(name); return r.text() }).then(parseCSV);
+const getText = url => fetch(url).then(r=>{ if(!r.ok) throw new Error(url); return r.text() });
+// 시트가 비공개로 바뀌면 로그인 HTML이 오므로 '<'로 시작하면 CSV로 대체
+const load = name => (CONFIG.sheet ? getText(`https://docs.google.com/spreadsheets/d/${CONFIG.sheet}/gviz/tq?tqx=out:csv&sheet=${name}`).then(t=>t.trimStart().startsWith('<')?null:t).catch(()=>null) : Promise.resolve(null))
+  .then(t => t ?? getText(CONFIG.data[name])).then(parseCSV);
 
 function countUp(el){
   const end=+el.dataset.n, suf=el.dataset.s||'';
