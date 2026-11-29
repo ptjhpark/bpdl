@@ -7,8 +7,8 @@ const CONFIG = {
   labNames: ['Seung-Yop Lee','Lee, S.-Y.','S.-Y. Lee','Han-Bok Seo','Hanbok Seo','HB Seo','Soo-Young Lim','Soo-Youg Lim','Jin-Woo Cho','Tae Yoon Kim','Tae-Yoon Kim','Sang-Hyo Lee','Eun Ae Park'],
   data: {members:'data/members.csv', alumni:'data/alumni.csv', papers:'data/papers.csv', patents:'data/patents.csv', news:'data/news.csv'}
 };
-// 연구 과제 키 → [이름, 링크]. members.csv의 projects 열에 키를 ;로 이어 적는다
-const PROJECTS={lg:['3축 제진 마운트 (LG전자)','research.html#p-lg'],torsion:['비틀림 제진','research.html#p-torsion'],impact:['충격 완충기','research.html#p-impact'],picktip:['피킹 팁 설계','research.html#p-picktip'],aivision:['AI 미생물 인식','research.html#p-aivision'],llm:['LLM 로봇 제어','research.html#p-llm'],nanobubble:['나노버블 환경 응용','research.html#p-nanobubble']};
+// 진행 중인 과제 키 → [이름, 링크]. members.csv의 projects 열에 키를 ;로 이어 적는다
+const PROJECTS={lg:['LG전자 · 3축 제진 마운트','research.html#p-lg'],ats:['ATS · 콜로니 피킹 팁 · 비전 인식','research.html#p-ats'],midbar:['미드바르 · 식물 생장 비전 인식','research.html#p-midbar']};
 const MENU = [['research.html','연구'],['research.html#equipment','장비'],['people.html','구성원'],['people.html#alumni','진로'],['pubs.html','논문·특허'],['index.html#news','소식']];
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -48,7 +48,7 @@ function watchCounts(root=document){
   const here=location.pathname.split('/').pop()||'index.html';
   const dark=!!document.querySelector('.hero,.page-hero');
   const nav=document.createElement('header'); nav.id='nav'; if(dark) nav.classList.add('dark');
-  nav.innerHTML=`<div class="wrap"><a class="logo" href="index.html"><img src="assets/logo.png" alt="">BPDL<span>서강대 기계공학과 이승엽 교수 연구실</span></a>
+  nav.innerHTML=`<div class="wrap"><a class="logo" href="index.html"><img src="assets/logo.svg" alt="">BPDL<span>서강대 기계공학과 이승엽 교수 연구실</span></a>
     <nav aria-label="주요 메뉴">${MENU.map(([h,t])=>`<a href="${h}"${h===here?' class="on"':''}>${t}</a>`).join('')}</nav>
     <a class="apply" href="join.html">지원하기</a></div>`;
   document.body.prepend(nav);

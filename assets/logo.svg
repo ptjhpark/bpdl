@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 85" fill="none" stroke="#f7d106" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+ <title>BPDL</title>
+ <circle cx="42" cy="42.5" r="40.3"/>
+ <!-- leaf -->
+ <path d="M43.5 6.5C28 9 11 21 10.5 44.5C25 42 39 31 43.5 6.5Z" fill="#f7d106"/>
+ <path d="M12.5 43L41 10.5M19 34.5l-1.5-8M19 34.5l9-1.5M25.5 27l-1-8M25.5 27l8.5-1.5M32 19.5l-.5-6M32 19.5l6.5-1" stroke="#fff3a6" stroke-width=".9"/>
+ <!-- DNA -->
+ <path d="M25.5 45.5C27.5 50 26 55 21.5 60.5S22 75 29 79.5"/>
+ <path d="M12 47C12 53 15 57 21.5 60.5S40 65 41 73.5L42 81"/>
+ <path d="M14 50h11M14.5 53h11M16.5 56h8M24 66h13M23.5 69h15M24.5 72h15"/>
+ <!-- chip -->
+ <rect x="35.6" y="33.5" width="21.3" height="18" rx="2.5"/>
+ <path d="M39.5 33.5v-3.5M42.5 33.5v-3.5M45.5 33.5v-3.5M48.5 33.5v-3.5M39.5 51.5v3.5M42.5 51.5v3.5M45.5 51.5v3.5M48.5 51.5v3.5M35.6 37.5h-3.5M35.6 40.5h-3.5M35.6 43.5h-3.5M35.6 46.5h-3.5M56.9 48.5h2"/>
+ <path d="M46.2 37.5L40.6 46.9H51.2Z"/>
+ <g fill="#f7d106" stroke="none"><circle cx="46.2" cy="37.5" r="1.7"/><circle cx="40.6" cy="46.9" r="1.7"/><circle cx="51.2" cy="46.9" r="1.7"/></g>
+ <!-- traces -->
+ <path d="M51.5 33.5V24L59.7 15.2M54.5 33.5V27L58.5 23H66.9M56.9 37.5H64L68 35.6H73M56.9 41.5H68L75.2 45M56.9 45H63L68 50V55.6M54.5 51.5V57L60 62H62.5M51.5 51.5V64L56.2 71"/>
+ <g fill="#f7d106" stroke="none"><circle cx="59.7" cy="5.3" r="2"/><circle cx="28.5" cy="79.4" r="2"/><circle cx="59.7" cy="15.2" r="2"/><circle cx="66.9" cy="23" r="2"/><circle cx="63" cy="30.6" r="2"/><circle cx="73" cy="35.6" r="2"/><circle cx="75.2" cy="45" r="2"/><circle cx="68" cy="55.6" r="2"/><circle cx="62.5" cy="62" r="2"/><circle cx="56.2" cy="71" r="2"/></g>
+</svg>
