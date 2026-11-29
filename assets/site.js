@@ -3,6 +3,8 @@ const CONFIG = {
   applyForm: '',            // 구글 폼 주소를 여기에 넣으면 지원 버튼이 연결됩니다.
   privacyOfficer: '',       // 개인정보 보호책임자 (예: '이승엽 교수, 02-705-8638')
   profEmail: 'sylee [at] sogang.ac.kr',
+  // 논문 목록에서 굵게 표시할 연구실 구성원 이름(영문). members.csv의 name_en도 자동으로 포함됩니다.
+  labNames: ['Seung-Yop Lee','Lee, S.-Y.','S.-Y. Lee','Han-Bok Seo','Hanbok Seo','HB Seo','Soo-Young Lim','Soo-Youg Lim','Jin-Woo Cho','Tae Yoon Kim','Tae-Yoon Kim','Sang-Hyo Lee','Eun Ae Park'],
   data: {members:'data/members.csv', alumni:'data/alumni.csv', papers:'data/papers.csv', patents:'data/patents.csv', news:'data/news.csv'}
 };
 const MENU = [['research.html','연구'],['research.html#equipment','장비'],['people.html','구성원'],['people.html#alumni','진로'],['pubs.html','논문·특허'],['index.html#news','소식']];
@@ -48,7 +50,8 @@ function watchCounts(root=document){
     <nav aria-label="주요 메뉴">${MENU.map(([h,t])=>`<a href="${h}"${h===here?' class="on"':''}>${t}</a>`).join('')}</nav>
     <a class="apply" href="join.html">지원하기</a></div>`;
   document.body.prepend(nav);
-  const onScroll=()=>nav.classList.toggle('solid', scrollY>40 || !dark);
+  const cue=document.querySelector('.scroll-cue');
+  const onScroll=()=>{ nav.classList.toggle('solid', scrollY>40 || !dark); if(cue) cue.classList.toggle('hide', scrollY>60) };
   addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
   const ft=document.createElement('footer');

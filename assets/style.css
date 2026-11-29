@@ -158,3 +158,22 @@ footer a{color:rgba(255,255,255,.85)}
 .benefits{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .benefits span{font-size:13.5px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff}
 @media (max-width:860px){.flow{grid-template-columns:1fr}.flow li,.flow li:first-child,.flow li:last-child{border-radius:0;margin:-1px 0 0}.flow li:first-child{border-radius:var(--r) var(--r) 0 0}.flow li:last-child{border-radius:0 0 var(--r) var(--r)}}
+
+/* 제목 글꼴 */
+h1,h2,h3,#nav .logo{font-family:'IBM Plex Sans KR',Pretendard,system-ui,sans-serif;letter-spacing:-.01em}
+/* 첫 화면 스크롤 안내 */
+.scroll-cue{position:absolute;z-index:2;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.6);text-decoration:none;transition:opacity .3s}
+.scroll-cue i{position:relative;width:1px;height:34px;background:rgba(255,255,255,.2);overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;left:0;top:-14px;width:1px;height:14px;background:#fff;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{to{top:34px}}
+.scroll-cue.hide{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.scroll-cue i::after{animation:none;top:10px}}
+@media (max-width:860px){.scroll-cue{display:none}}
+/* 소식 */
+.news .who{font-size:14px;color:var(--ink);margin-top:4px}
+.news .venue{font-size:14px;color:var(--sub)}
+.news .venue b{color:var(--accent);font-weight:600}
+.news .ph{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;float:right;margin:0 0 6px 14px}
+/* 논문 */
+ol.pubs .me{font-weight:700;color:var(--ink)}
+ol.pubs a.doi{font-size:13px;margin-left:6px;color:var(--accent)}
