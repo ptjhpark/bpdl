@@ -1,6 +1,6 @@
 // 사이트 공통: 설정, 메뉴, 푸터, CSV 읽기, 이메일 표시, 숫자 카운트업
 const CONFIG = {
-  applyForm: '',            // 구글 폼 주소를 여기에 넣으면 지원 버튼이 연결됩니다.
+  applyForm: 'https://docs.google.com/forms/d/e/1FAIpQLSd0-vsvnxuAIU7jFzEBNPNiaockHyRiGXLjJqKtejDSyqGwmQ/viewform',            // 구글 폼 주소를 여기에 넣으면 지원 버튼이 연결됩니다.
   privacyOfficer: '',       // 개인정보 보호책임자 (예: '이승엽 교수, 02-705-8638')
   profEmail: 'sylee [at] sogang.ac.kr',
   // 논문 목록에서 굵게 표시할 연구실 구성원 이름(영문). members.csv의 name_en도 자동으로 포함됩니다.
