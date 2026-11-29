@@ -16,7 +16,7 @@
 
 | 바꿀 것 | 파일 |
 |---|---|
-| 구성원 | `data/members.csv` — `group`: 연구교수 / 박사과정 / 연구원 / 석사과정 / 학부연구생, `pillar`: core / hand / brain |
+| 구성원 | `data/members.csv` — `group`: 연구교수 / 박사과정 / 연구원 / 석사과정 / 학부연구생, `projects`: 참여 과제 키를 `;`로 이어 적음 (lg, torsion, impact, picktip, aivision, llm, nanobubble — 목록은 `assets/site.js`의 `PROJECTS`) |
 | 졸업생 | `data/alumni.csv` — `category`: 대기업 / 중견·기타 기업 / 교수·연구기관 / 해외 진학, 병역특례면 `military`=Y |
 | 논문 | `data/papers.csv` — `type`: SCI / KCI, 표지논문이면 `cover`=Y, `doi`를 적으면 DOI 링크가 생김 |
 | 특허 | `data/patents.csv` |
