@@ -1,11 +1,11 @@
-group,name,name_en,role,since,degree_bs,degree_ms,research,pillar,email,note
-연구교수,임홍석,,연구교수,2024.07,,,제로강성 기반 진동 저감 · 소프트 로보틱스/의료기기 메커니즘,core,limit75 [at] naver.com,
-연구교수,서한복,Han-Bok Seo,연구교수,2026.03,,Ph.D. 서강대 (2021),생체모방 공학 · Physical AI 개발,brain,hanbok19 [at] hanmail.net,
-박사과정,조진우,Jin-Woo Cho,박사과정,2024.03,,,소프트 버블 액추에이터 · 로보틱스,hand,duckjr1214 [at] gmail.com,전문연구요원 복무 중
-연구원,임수영,Soo-Young Lim,석사 후 연구원,,,,Physical AI · Vision AI,brain,swim [at] sogang.ac.kr,
-석사과정,이제무,,석사과정 2학기,2026.03,,,제로강성 기반 진동 저감,core,ljm1227 [at] sogang.ac.kr,
-석사과정,박정훈,,석사과정 2학기,2026.03,,,진동 저감 · 콜로니 피킹 로봇 설계,core,pjh200106 [at] sogang.ac.kr,
-석사과정,김동성,,석사과정 2학기,2026.03,,,제로강성 설계 · 로봇 VLA,core,kds010403 [at] naver.com,
-석사과정,이동현,,석사과정 2학기 (학연·생산기술연구원),2026.03,,,로봇 시스템,hand,,
-석사과정,윤보경,,석사과정 2학기,2026.03,,,딥러닝 · AI 응용,brain,soonbal91 [at] naver.com,
-석사과정,오세준,,석사과정 1학기,2026.09,,,Physical AI · 로봇 VLA,brain,,
+group,name,name_en,role,since,degree_bs,degree_ms,research,projects,email,note
+연구교수,임홍석,,연구교수,2024.07,,,제로강성 기반 진동 저감 · 소프트 로보틱스/의료기기 메커니즘,lg;picktip,limit75 [at] naver.com,
+연구교수,서한복,Han-Bok Seo,연구교수,2026.03,,Ph.D. 서강대 (2021),생체모방 공학 · Physical AI 개발,nanobubble,hanbok19 [at] hanmail.net,
+박사과정,조진우,Jin-Woo Cho,박사과정,2024.03,,,소프트 버블 액추에이터 · 로보틱스,,duckjr1214 [at] gmail.com,전문연구요원 복무 중
+연구원,임수영,Soo-Young Lim,석사 후 연구원,,,,Physical AI · Vision AI,,swim [at] sogang.ac.kr,
+석사과정,이제무,,석사과정 2학기,2026.03,,,제로강성 기반 진동 저감,lg;picktip,ljm1227 [at] sogang.ac.kr,
+석사과정,박정훈,,석사과정 2학기,2026.03,,,진동 저감 · 콜로니 피킹 로봇 설계,lg;torsion;impact;picktip,pjh200106 [at] sogang.ac.kr,
+석사과정,김동성,,석사과정 2학기,2026.03,,,제로강성 설계 · 로봇 VLA,lg,kds010403 [at] naver.com,
+석사과정,이동현,,석사과정 2학기 (학연·생산기술연구원),2026.03,,,로봇 시스템,,,
+석사과정,윤보경,,석사과정 2학기,2026.03,,,딥러닝 · AI 응용,aivision,soonbal91 [at] naver.com,
+석사과정,오세준,,석사과정 1학기,2026.09,,,Physical AI · 로봇 VLA,llm,,
