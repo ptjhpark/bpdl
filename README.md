@@ -17,7 +17,7 @@
 | 바꿀 것 | 파일 |
 |---|---|
 | 구성원 | `data/members.csv` — `group`: 연구교수 / 박사과정 / 연구원 / 석사과정 / 학부연구생, `projects`: 참여 과제 키를 `;`로 이어 적음 (lg, ats, midbar — 목록은 `assets/site.js`의 `PROJECTS`), `research`: 개인 연구 (연구 페이지 표에 자동 표시) |
-| 구성원 학위 | `data/members.csv`의 `degree_bs`(학사) · `degree_ms`(석사) · `degree_phd`(박사) — 받은 학위만 `학교 (취득연도)` 형식, 예: `서강대 (2026)`. 재학 중인 과정은 비워 둠(입학 시기는 `since`). 빈칸이면 표시 안 함 |
+| 구성원 학위 | `data/members.csv`의 `degree_bs`(학사) · `degree_ms`(석사) · `degree_phd`(박사) — 받은 학위만 `학교 학과 · 취득 연월` 형식, 예: `서강대학교 기계공학과 · 2026.02`. 재학 중인 과정은 비워 둠(`since`로 `M.S. 서강대학교 기계공학과 · 2026.03~`처럼 자동 표시). 빈칸이면 표시 안 함 |
 | 졸업생 | `data/alumni.csv` — `category`: 대기업 / 중견·기타 기업 / 교수·연구기관 / 해외 진학, 병역특례면 `military`=Y |
 | 논문 | `data/papers.csv` — `type`: SCI / KCI, 표지논문이면 `cover`=Y, `doi`를 적으면 DOI 링크가 생김 |
 | 특허 | `data/patents.csv` |
