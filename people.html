@@ -72,7 +72,7 @@ Promise.all([load('members'),load('alumni')]).then(([members,alumni])=>{
       const ph=m.photo?`<img class="photo" src="${esc(m.photo)}" alt="${esc(m.name)}">`:`<div class="photo">${esc(m.name.slice(1))}</div>`;
       const tp=(m.projects||'').split(';').filter(k=>PROJECTS[k]).map(k=>PROJECTS[k]);
       // 한 줄에 하나씩: 현재 과정(서강대 기계공학과, since~), 그다음 받은 학위(Ph.D.→M.S.→B.S.). 학위 칸은 '학교 학과 · 연월'
-      const cur={연구교수:'연구교수',연구원:'연구원',박사과정:'Ph.D.',석사과정:'M.S.',학부연구생:'B.S.'}[g];
+      const cur={연구교수:'연구교수',박사과정:'Ph.D.',석사과정:'M.S.',학부연구생:'B.S.'}[g];
       const tl=[m.since&&cur&&[cur,`서강대학교 기계공학과 · ${m.since}~`],...[[m.degree_phd,'Ph.D.'],[m.degree_ms,'M.S.'],[m.degree_bs,'B.S.']].filter(x=>x[0]).map(([d,l])=>[l,d])].filter(Boolean);
       return `<div class="member">${ph}<div><h4>${esc(m.name)}<span class="en">${esc(m.name_en)}</span></h4>
         <div class="role">${esc(m.role)}${m.note?' · '+esc(m.note):''}</div>
@@ -82,14 +82,14 @@ Promise.all([load('members'),load('alumni')]).then(([members,alumni])=>{
     }).join('')+'</div>';
   }).join('');
 
-  const cats=['대기업','중견·기타 기업','교수·연구기관','해외 진학'];
+  const cats=['대기업','중견·기타 기업','교수·연구기관','국내 진학','해외 진학'];
   const pct=Math.round(alumni.filter(a=>a.category==='대기업').length/alumni.length*100);
   const phd=alumni.filter(a=>a.degree==='박사').length, mil=alumni.filter(a=>a.military==='Y').length;
   document.getElementById('alumni-lead').textContent=`졸업생 ${alumni.length}명 중 ${pct}%가 삼성, LG, 현대 등 대기업 연구개발 부서로 갔습니다. 박사 ${phd}명, 전문연구요원 ${mil}명, 교수 2명이 이 연구실에서 학위를 받았습니다.`;
-  new Chart(document.getElementById('c-career'),{type:'doughnut',data:{labels:cats,datasets:[{data:cats.map(c=>alumni.filter(a=>a.category===c).length),backgroundColor:[ACC,GRAY,TEAL,NAVY],borderWidth:0}]},options:{cutout:'62%',plugins:{legend:{position:'bottom'}}}});
+  new Chart(document.getElementById('c-career'),{type:'doughnut',data:{labels:cats,datasets:[{data:cats.map(c=>alumni.filter(a=>a.category===c).length),backgroundColor:[ACC,GRAY,TEAL,'#c99a2e',NAVY],borderWidth:0}]},options:{cutout:'62%',plugins:{legend:{position:'bottom'}}}});
   const gb=[...new Set(alumni.map(a=>bin5(a.graduated.slice(0,4))))].sort();
   new Chart(document.getElementById('c-grad'),{type:'bar',data:{labels:gb,datasets:[{data:gb.map(b=>alumni.filter(a=>bin5(a.graduated.slice(0,4))===b).length),backgroundColor:ACC,borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}},x:{grid:{display:false}}}}});
-  document.getElementById('alumni-table').innerHTML='<tr><th>이름</th><th>학위</th><th>졸업</th><th>진로</th></tr>'+[...alumni].reverse().map(a=>`<tr><td>${esc(a.name)}</td><td>${esc({학사:'B.S.',석사:'M.S.',박사:'Ph.D.'}[a.degree]||a.degree)}</td><td>${esc(a.graduated)}</td><td>${esc(a.now)}${a.military==='Y'?' <span class="muted small">(전문연구요원)</span>':''}</td></tr>`).join('');
+  document.getElementById('alumni-table').innerHTML='<tr><th>이름</th><th>학위</th><th>졸업</th><th>진로</th></tr>'+[...alumni].reverse().map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.degree)}</td><td>${esc(a.graduated)}</td><td>${esc(a.now)}${a.military==='Y'?' <span class="muted small">(전문연구요원)</span>':''}</td></tr>`).join('');
 }).catch(e=>{ console.error(e); document.getElementById('members').textContent='데이터를 불러오지 못했습니다.' });
 </script>
 </body>
