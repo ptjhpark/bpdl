@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="설계부터 실험까지 전 과정을 수행하는 진동·충격 제어 연구와 실물 로봇 구동, AI 비전 연구.">
+<meta name="description" content="비선형 강성 · 구조 설계(진동·충격·피킹 팁)를 중심으로 로봇, AI 비전, 나노버블을 연구합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BPDL · 서강대학교 이승엽 교수 연구실">
 <meta property="og:title" content="연구 · BPDL">
-<meta property="og:description" content="설계부터 실험까지 전 과정을 수행하는 진동·충격 제어 연구와 실물 로봇 구동, AI 비전 연구.">
+<meta property="og:description" content="비선형 강성 · 구조 설계(진동·충격·피킹 팁)를 중심으로 로봇, AI 비전, 나노버블을 연구합니다.">
 <meta property="og:url" content="https://ptjhpark.github.io/bpdl/research.html">
 <meta property="og:image" content="https://ptjhpark.github.io/bpdl/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -21,10 +21,10 @@
 <body>
 <div class="page-hero"><div class="wrap">
  <h1>연구</h1>
- <p>진동·충격 제어가 중심이고, 피킹 메커니즘과 AI 비전은 그 응용입니다. 각 분야에서 학생이 실제로 하는 일도 함께 적었습니다.</p>
+ <p>비선형 강성 · 구조 설계가 중심이고, 로봇과 AI 비전으로 넓혀 가고 있습니다. 각 분야에서 학생이 실제로 하는 일도 함께 적었습니다.</p>
 </div></div>
 
-<nav class="subnav"><div class="wrap"><a href="#projects">진행 과제</a><a href="#core">진동·충격 제어</a><a href="#hand">로봇 · 피킹</a><a href="#brain">AI 비전</a><a href="#env">나노버블</a><a href="#individual">개인 연구</a><a href="#equipment">장비</a><a href="#past">과거 연구</a></div></nav>
+<nav class="subnav"><div class="wrap"><a href="#projects">진행 과제</a><a href="#core">비선형 강성</a><a href="#robot">로봇</a><a href="#vision">AI 비전</a><a href="#env">나노버블</a><a href="#individual">개인 연구</a><a href="#equipment">장비</a><a href="#past">과거 연구</a></div></nav>
 <main class="wrap">
  <div class="topic" id="projects">
   <h2>진행 중인 과제</h2>
@@ -37,9 +37,9 @@
  </div>
 
  <div class="topic" id="core">
-  <h2>비선형 강성 기반 진동·충격 제어</h2>
+  <h2><span class="label">중심 연구</span>비선형 강성 · 구조 설계</h2>
   <div>
-   <p>양강성 스프링(k<sub>v</sub>)에 음강성 기구(k<sub>h</sub>)를 조합하면, 정적 하중은 그대로 지지하면서 평형점 근처의 동강성은 0에 가까워집니다. 이를 준영강성(Quasi-Zero Stiffness, QZS)이라고 하며, 고유진동수가 낮아져 넓은 주파수 대역에서 진동 전달률이 떨어집니다.</p>
+   <p>양강성 스프링(k<sub>v</sub>)에 음강성 기구(k<sub>h</sub>)를 조합하면, 정적 하중은 그대로 지지하면서 평형점 근처의 동강성은 0에 가까워집니다. 이를 준영강성(Quasi-Zero Stiffness, QZS)이라고 하며, 고유진동수가 낮아져 넓은 주파수 대역에서 진동 전달률이 떨어집니다. 같은 강성 설계로 충격을 흡수하고, 연약한 대상을 손상 없이 집는 팁도 만듭니다.</p>
    <p><b>연구실 안에서 설계부터 실험까지 전 과정을 직접 수행합니다.</b> 해석만 하거나 시험만 맡기지 않고, 한 사람이 자기 설계를 끝까지 검증해 봅니다.</p>
    <ol class="flow">
     <li><b>설계</b><span>강성 조합, 기구 형상, CAD</span></li>
@@ -53,49 +53,48 @@
     <li>동특성 해석: 고유진동수, 전달률 T(ω), 충격 응답</li>
     <li>시험 지그 설계와 3D 프린팅 시제품 제작</li>
     <li>가진·비틀림·충격 시험으로 데이터 측정, 해석과 비교</li>
+    <li>강화학습으로 구조 형상 최적화</li>
    </ul></div>
    <div class="sub"><h4>병진 진동 — 3축 제진 마운트</h4><p>가전제품 진동을 세 방향 모두에서 줄이는 마운트를 설계합니다. (LG전자 과제)</p></div>
    <div class="sub"><h4>자세 변화에 강건한 비선형 강성 구조</h4><p>roll·pitch처럼 설치 자세가 바뀌어도 준영강성 특성이 유지되는 구조를 설계합니다.</p></div>
-   <div class="sub"><h4>강화학습 기반 최적설계</h4><p>강화학습(PPO)으로 비선형 강성 구조의 형상 변수를 탐색합니다.</p></div>
-   <div class="sub"><h4>회전 진동 — 비틀림 제진</h4><p>병진용 비선형 강성 구조를 회전 구조로 바꿔, 비틀림 강성 k<sub>t</sub>와 감쇠 c<sub>t</sub>로 비틀림 진동을 줄입니다. 회전 시험 지그를 직접 설계해 검증합니다.</p></div>
+   <div class="sub"><h4>회전 진동 — 비틀림 제진</h4><p>비선형 강성 구조를 회전 구조로 바꿔, 비틀림 강성 k<sub>t</sub>와 감쇠 c<sub>t</sub>로 비틀림 진동을 줄입니다. 회전 시험 지그를 직접 설계해 검증합니다.</p></div>
    <div class="sub"><h4>충격 — 완충기 설계</h4><p>스트로크 동안 반력을 일정하게 유지해, 같은 충격 에너지를 흡수하면서 최대 하중 F<sub>max</sub>를 낮추는 완충기를 연구합니다. 충격 시험 지그도 직접 설계합니다.</p></div>
+   <div class="sub"><h4>피킹 팁 — 고무막 강성 설계</h4><p>접촉부가 너무 단단하면 대상이 손상되고, 너무 무르면 집지 못합니다. 고무막의 강성을 설계해 미생물 콜로니처럼 연약한 대상을 집는 팁을 만들고 피킹 성공률을 높입니다. (ATS 과제)</p></div>
+   <div class="sub"><h4>강화학습 기반 최적설계</h4><p>강화학습(PPO)으로 비선형 강성 구조의 형상 변수를 탐색합니다.</p></div>
    <div class="sub"><h4>저속 샘플링 주파수 복원</h4><p>나이퀴스트 주파수보다 낮은 샘플링으로 측정해도 진동·회전체의 주파수를 복원하는 측정 방법을 연구합니다.</p></div>
   </div>
  </div>
 
- <div class="topic" id="hand">
-  <h2>로봇 · 피킹 메커니즘</h2>
+ <div class="topic" id="robot">
+  <h2><span class="label">확장 연구</span>로봇</h2>
   <div>
    <p><b>연구실에 실제 로봇이 있고, 학생이 직접 구동합니다.</b> 6자유도 로봇팔과 센서 14개가 달린 로봇핸드로 경로 계획, 파지, 힘 제어 실험을 할 수 있습니다. 시뮬레이션에서 끝나지 않고 실물 로봇으로 결과를 확인합니다.</p>
-   <p>강성 설계는 물체를 집을 때도 핵심입니다. 접촉부가 너무 단단하면 대상이 손상되고, 너무 무르면 집지 못합니다. 연구실은 고무막의 강성을 이용해 미생물 콜로니처럼 연약한 대상을 집는 팁을 개발했습니다.</p>
    <div class="todo"><h4>이런 걸 하게 됩니다</h4><ul>
     <li>6자유도 로봇팔 구동: 기구학, 경로 계획, 엔드이펙터 설계</li>
     <li>로봇핸드 파지 실험: 센서 데이터 수집과 파지력 제어</li>
-    <li>고무막 팁 설계·제작, 접촉 압력 측정, 피킹 성공률 개선</li>
+    <li>언어 모델로 로봇을 움직이는 제어 실험</li>
    </ul></div>
-   <div class="sub"><h4>콜로니 피킹 팁</h4><p>고무막 강성을 이용한 피킹 팁을 설계·제작하고 피킹 성공률을 높입니다. (ATS 과제)</p></div>
    <div class="sub"><h4>6자유도 로봇팔 · 로봇핸드 <span class="status">구동 가능</span></h4><p>실물 장비로 구동·제어 실험을 할 수 있습니다. 로봇팔로 배지를 집는 피킹 시뮬레이션을 진행하고 있고, 초기 멤버로 연구 방향을 함께 정할 수 있습니다.</p></div>
+   <div class="sub"><h4>LLM 기반 로봇 제어 <span class="status early">탐색 단계</span></h4><p>언어 모델로 로봇팔과 기계 시스템을 구동하는 방법을 실물 로봇에서 시험하고 있습니다.</p></div>
    <div class="sub"><h4>드론 경로 최적화</h4><p>드론의 비행 경로를 최적화합니다.</p></div>
   </div>
  </div>
 
- <div class="topic" id="brain">
-  <h2>AI 비전 · 데이터 기반 설계</h2>
+ <div class="topic" id="vision">
+  <h2><span class="label">확장 연구</span>AI 비전</h2>
   <div>
-   <p>피킹 로봇이 대상을 찾으려면 눈이 필요하고, 실험이 비싼 설계 문제에는 적은 데이터로 예측하는 방법이 필요합니다. 연구실은 두 문제를 AI로 풉니다.</p>
+   <p>영상에서 대상을 찾아내는 인식 모델을 만듭니다. 피킹할 미생물 콜로니를 찾거나, 식물이 얼마나 자랐는지 판단합니다.</p>
    <div class="todo"><h4>이런 걸 하게 됩니다</h4><ul>
-    <li>콜로니 이미지 수집, 라벨링, 인식 모델 학습</li>
-    <li>시뮬레이션 데이터로 학습한 모델을 실험 데이터에 맞추는 전이학습</li>
+    <li>이미지 수집, 라벨링, 인식 모델 학습과 평가</li>
+    <li>실제 장비·현장 영상에 맞춘 모델 개선</li>
    </ul></div>
-   <div class="sub"><h4>AI 비전 미생물 인식</h4><p>피킹 대상 콜로니를 영상에서 찾아 위치를 알려 주는 인식 모델을 개발합니다. (ATS 과제)</p></div>
-   <div class="sub"><h4>식물 생장 비전 인식</h4><p>식물의 생장 상태를 영상으로 인식합니다. (미드바르 과제)</p></div>
-   <div class="sub"><h4>시뮬레이션 기반 전이학습 <span class="status done">논문 게재</span></h4><p>적은 실험 데이터로 물리 실험 결과를 예측하는 방법을 제안했습니다. (Mathematics, 2025)</p></div>
-   <div class="sub"><h4>LLM 기반 로봇 제어 <span class="status early">탐색 단계</span></h4><p>언어 모델로 로봇팔과 기계 시스템을 구동하는 방법을 실물 로봇에서 시험하고 있습니다.</p></div>
+   <div class="sub"><h4>미생물 콜로니 인식</h4><p>피킹 대상 콜로니를 영상에서 찾아 위치를 알려 주는 인식 모델을 개발합니다. (ATS 과제)</p></div>
+   <div class="sub"><h4>식물 생장 인식</h4><p>식물의 생장 상태를 영상으로 인식합니다. (미드바르 과제)</p></div>
   </div>
  </div>
 
  <div class="topic" id="env">
-  <h2>나노버블 · 환경 응용</h2>
+  <h2><span class="label">확장 연구</span>나노버블 · 환경 응용</h2>
   <div>
    <p>초음파로 고농도 나노버블을 만들고, 이를 수질·자원화 문제에 적용합니다.</p>
    <div class="sub"><h4>나노버블 녹조 제거 · 질산 폐액 자원화</h4><p>나노버블로 녹조를 제거하고, 질산칼륨 등 질산 폐액을 암모니아로 전환합니다. (Green Chemistry 2026 표지논문)</p></div>
@@ -130,7 +129,7 @@
 
  <div class="topic" id="past">
   <h2>과거 연구</h2>
-  <div><p class="muted">생체모방 분절 로봇 · 구조색 센서 · 미세조류 기반 방사성 물질 흡착 · 자동차 부품 소음/진동 최적설계 · 광디스크·HDD 액추에이터 · 이송 연속체 진동 제어</p></div>
+  <div><p class="muted">시뮬레이션 기반 전이학습으로 적은 실험 데이터로 성능 예측 (Mathematics, 2025) · 생체모방 분절 로봇 · 구조색 센서 · 미세조류 기반 방사성 물질 흡착 · 자동차 부품 소음/진동 최적설계 · 광디스크·HDD 액추에이터 · 이송 연속체 진동 제어</p></div>
  </div>
 </main>
 
