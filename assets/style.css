@@ -9,7 +9,8 @@ img{max-width:100%}
 /* 메뉴: 첫 화면 위에서는 투명, 스크롤하면 흰 배경 */
 #nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 #nav .wrap{display:flex;align-items:center;gap:26px;height:64px}
-#nav .logo{font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap}
+#nav .logo{font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap;display:flex;align-items:center}
+#nav .logo img{height:36px;width:auto;margin-right:10px}
 #nav .logo span{font-weight:500;font-size:13px;color:var(--sub);margin-left:8px}
 #nav nav{display:flex;gap:24px;flex:1;overflow-x:auto;scrollbar-width:none}
 #nav nav::-webkit-scrollbar{display:none}
@@ -70,6 +71,8 @@ a.card:hover{border-color:#cfc9bd;box-shadow:0 6px 20px rgba(0,0,0,.06);transfor
 .sub{margin-top:22px}
 .sub h4{margin:0 0 4px;font-size:16px}
 .sub p{margin:0;color:var(--sub)}
+.sub .chips{margin-top:8px}
+.sub[id]{scroll-margin-top:130px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chip{font-size:13.5px;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--sub);text-decoration:none}
 a.chip:hover{color:var(--ink)}
