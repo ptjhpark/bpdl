@@ -72,7 +72,7 @@
   · 보유 기간: 선발 절차 종료 후 1년 (이후 지체 없이 파기)<br>
   · 처리 위탁 및 국외 이전: 지원서는 Google LLC(미국)의 Google Forms에 저장됩니다.<br>
   · 동의를 거부할 수 있으며, 거부 시 지원서 접수가 불가합니다.<br>
-  · 개인정보 보호책임자: <span id="officer"></span>
+  · 개인정보 관련 문의: <span id="officer"></span>
  </div>
 </div></section>
 
@@ -81,7 +81,7 @@
 const btn=document.getElementById('apply-btn');
 if(CONFIG.applyForm){ btn.href=CONFIG.applyForm; btn.target='_blank'; btn.rel='noopener' }
 else { btn.removeAttribute('href'); btn.style.opacity=.6; document.getElementById('apply-note').innerHTML='지원서 양식을 준비 중입니다. 그전에는 '+mailLink(CONFIG.profEmail)+'로 문의해 주세요.' }
-document.getElementById('officer').textContent=CONFIG.privacyOfficer||'(확정 후 기재)';
+document.getElementById('officer').innerHTML=CONFIG.privacyOfficer?esc(CONFIG.privacyOfficer):'이승엽 교수 ('+mailLink(CONFIG.profEmail)+')';
 load('alumni').then(a=>{ const pct=Math.round(a.filter(x=>x.category==='대기업').length/a.length*100);
   document.getElementById('career').innerHTML=`졸업생 ${a.length}명 중 ${pct}%가 대기업 연구개발 부서로 갔습니다. <a href="people.html#alumni">진로 보기</a>` });
 </script>
