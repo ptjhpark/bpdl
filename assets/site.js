@@ -10,7 +10,7 @@ const CONFIG = {
   data: {members:'data/members.csv', alumni:'data/alumni.csv', papers:'data/papers.csv', patents:'data/patents.csv', news:'data/news.csv'}
 };
 // 진행 중인 과제 키 → [이름, 링크]. members.csv의 projects 열에 키를 ;로 이어 적는다
-const PROJECTS={lg:['LG전자 · 3축 제진 마운트','research.html#p-lg'],ats:['ATS · 콜로니 피킹 팁 · 비전 인식','research.html#p-ats'],midbar:['미드바르 · 식물 생장 비전 인식','research.html#p-midbar']};
+const PROJECTS={lg:['LG전자 · 3축 제진 마운트','project-lg.html'],ats:['ATS · 콜로니 피킹 팁 · 비전 인식','project-ats.html'],midbar:['미드바르 · 식물 생장 비전 인식','project-midbar.html']};
 const MENU = [['research.html','연구'],['research.html#equipment','장비'],['people.html','구성원'],['people.html#alumni','진로'],['pubs.html','논문·특허'],['index.html#news','소식']];
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
