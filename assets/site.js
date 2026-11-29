@@ -1,0 +1,61 @@
+// 사이트 공통: 설정, 메뉴, 푸터, CSV 읽기, 이메일 표시, 숫자 카운트업
+const CONFIG = {
+  applyForm: '',            // 구글 폼 주소를 여기에 넣으면 지원 버튼이 연결됩니다.
+  privacyOfficer: '',       // 개인정보 보호책임자 (예: '이승엽 교수, 02-705-8638')
+  profEmail: 'sylee [at] sogang.ac.kr',
+  data: {members:'data/members.csv', alumni:'data/alumni.csv', papers:'data/papers.csv', patents:'data/patents.csv', news:'data/news.csv'}
+};
+const MENU = [['research.html','연구'],['research.html#equipment','장비'],['people.html','구성원'],['people.html#alumni','진로'],['pubs.html','논문·특허'],['index.html#news','소식']];
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// CSV에는 "아이디 [at] 도메인" 형태로 적어 두고, 화면에서만 주소로 조립합니다(스팸 수집 방지).
+const mail = s => s ? s.replace(/\s*\[at\]\s*/, '@') : '';
+const mailLink = s => s ? `<a href="mailto:${esc(mail(s))}">${esc(mail(s))}</a>` : '';
+
+function parseCSV(text){
+  const rows=[]; let row=[], f='', q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++} else q=false } else f+=c }
+    else if(c==='"') q=true;
+    else if(c===','){ row.push(f); f='' }
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(f); f=''; if(row.some(v=>v!=='')) rows.push(row); row=[] }
+    else f+=c;
+  }
+  row.push(f); if(row.some(v=>v!=='')) rows.push(row);
+  const [h,...body]=rows; return body.map(r=>Object.fromEntries(h.map((k,j)=>[k.trim(),(r[j]||'').trim()])));
+}
+const load = name => fetch(CONFIG.data[name]).then(r=>{ if(!r.ok) throw new Error(name); return r.text() }).then(parseCSV);
+
+function countUp(el){
+  const end=+el.dataset.n, suf=el.dataset.s||'';
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent=end+suf; return }
+  const t0=performance.now();
+  const step=now=>{ const p=Math.min((now-t0)/1200,1); el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf; if(p<1) requestAnimationFrame(step) };
+  requestAnimationFrame(step);
+}
+function watchCounts(root=document){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ countUp(e.target); io.unobserve(e.target) } }),{threshold:.5});
+  root.querySelectorAll('[data-n]').forEach(el=>{ el.textContent=el.dataset.n+(el.dataset.s||''); io.observe(el) });
+}
+
+// 메뉴와 푸터
+(function(){
+  const here=location.pathname.split('/').pop()||'index.html';
+  const dark=!!document.querySelector('.hero,.page-hero');
+  const nav=document.createElement('header'); nav.id='nav'; if(dark) nav.classList.add('dark');
+  nav.innerHTML=`<div class="wrap"><a class="logo" href="index.html">BPDL<span>서강대 기계공학과 이승엽 교수 연구실</span></a>
+    <nav aria-label="주요 메뉴">${MENU.map(([h,t])=>`<a href="${h}"${h===here?' class="on"':''}>${t}</a>`).join('')}</nav>
+    <a class="apply" href="join.html">지원하기</a></div>`;
+  document.body.prepend(nav);
+  const onScroll=()=>nav.classList.toggle('solid', scrollY>40 || !dark);
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  const ft=document.createElement('footer');
+  ft.innerHTML=`<div class="wrap"><b>Biomimetics &amp; Physical AI Device Lab (BPDL)</b><br>
+    서강대학교 기계공학과 · 04107 서울특별시 마포구 백범로 35<br>
+    교수실 리치과학관 R615 (02-705-8638) · 실험실 아담샬관 AS407 (02-706-8280) · ${mailLink(CONFIG.profEmail)}<br>
+    <a href="join.html#privacy">개인정보 처리방침</a> · <a href="https://me.sogang.ac.kr/ko/faculty/12">기계공학과 교수 소개</a></div>`;
+  document.body.append(ft);
+  document.querySelectorAll('[data-mail]').forEach(el=>el.innerHTML=mailLink(el.dataset.mail==='prof'?CONFIG.profEmail:el.dataset.mail));
+})();
