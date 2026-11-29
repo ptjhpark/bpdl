@@ -65,7 +65,7 @@ const bin5=y=>{const b=Math.floor((+y)/5)*5; return `${b}–${String(b+4).slice(
 Chart.defaults.font.family='Pretendard, system-ui, sans-serif'; Chart.defaults.color='#5b616e';
 
 Promise.all([load('members'),load('alumni')]).then(([members,alumni])=>{
-  const order=['연구교수','박사과정','연구원','석사과정','학부연구생'];
+  const order=['연구교수','연구원','박사과정','석사과정','학부연구생'];
   document.getElementById('members').innerHTML=order.map(g=>{
     const list=members.filter(m=>m.group===g); if(!list.length) return '';
     return `<div class="group">${g} ${list.length}명</div><div class="members">`+list.map(m=>{
