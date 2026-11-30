@@ -64,12 +64,13 @@ const ACC='#a3001b', GRAY='#b9b3a8', TEAL='#2f7d6d', NAVY='#34405a';
 const bin5=y=>{const b=Math.floor((+y)/5)*5; return `${b}–${String(b+4).slice(2)}`};
 Chart.defaults.font.family='Pretendard, system-ui, sans-serif'; Chart.defaults.color='#5b616e';
 
-Promise.all([load('members'),load('alumni')]).then(([members,alumni])=>{
+Promise.all([load('members'),load('alumni'),load('papers').catch(()=>[])]).then(([members,alumni,papers])=>{
   const order=['연구교수','연구원','박사과정','석사과정','학부연구생'];
   document.getElementById('members').innerHTML=order.map(g=>{
     const list=members.filter(m=>m.group===g); if(!list.length) return '';
     return `<div class="group">${g} ${list.length}명</div><div class="members">`+list.map(m=>{
       const ph=m.photo?`<img class="photo" src="${esc(m.photo)}" alt="${esc(m.name)}">`:`<div class="photo">${esc(m.name.slice(1))}</div>`;
+      const np=papersOf(m,papers).length;
       const tp=(m.projects||'').split(';').filter(k=>PROJECTS[k]).map(k=>PROJECTS[k]);
       // 한 줄에 하나씩: 현재 과정(서강대 기계공학과, since~), 그다음 받은 학위(Ph.D.→M.S.→B.S.). 학위 칸은 '학교 학과 · 연월'
       const cur={연구교수:'연구교수',연구원:'연구원',박사과정:'Ph.D.',석사과정:'M.S.',학부연구생:'B.S.'}[g];
@@ -78,6 +79,7 @@ Promise.all([load('members'),load('alumni')]).then(([members,alumni])=>{
         <div class="role">${esc(m.role)}${m.note?' · '+esc(m.note):''}</div>
         <ul class="res">${(m.research||'').split(' · ').filter(Boolean).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
         ${tp.length?`<div class="chips" style="margin-top:6px">${tp.map(([t,h])=>`<a class="chip" href="${h}">${t} →</a>`).join('')}</div>`:''}
+        ${np?`<div class="chips" style="margin-top:6px"><a class="chip pub" href="pubs.html?who=${encodeURIComponent(m.name)}#papers">논문 ${np}편 →</a></div>`:''}
         ${tl.length?`<ul class="tl mtl">${tl.map(([y,t])=>`<li><b>${esc(y)}</b><span>${esc(t)}</span></li>`).join('')}</ul>`:''}<div class="meta">${mailLink(m.email)}</div></div></div>`;
     }).join('')+'</div>';
   }).join('');

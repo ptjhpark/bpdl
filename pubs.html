@@ -66,9 +66,11 @@ Promise.all([load('papers'),load('patents'),load('members')]).then(([papers,pate
     document.querySelectorAll('#filters button').forEach((b,j)=>b.classList.toggle('on',i===j));
     document.getElementById('pubs').innerHTML=sorted.filter(groups[i][1]).map(p=>`<li><span class="y">${esc(p.year)}</span>${cite(p.citation)}${p.cover==='Y'?'<span class="cover">표지논문</span>':''}${p.doi?`<a class="doi" href="https://doi.org/${esc(p.doi)}">DOI</a>`:''}</li>`).join('');
   };
-  document.getElementById('filters').innerHTML=groups.map((g,i)=>`<button type="button" data-i="${i}">${g[0]}</button>`).join('');
   document.getElementById('filters').addEventListener('click',e=>{ if(e.target.dataset.i) show(+e.target.dataset.i) });
-  show(1);
+  const who=new URLSearchParams(location.search).get('who'), wm=members.find(m=>m.name===who);
+  if(wm){ const mine=new Set(papersOf(wm,papers)); groups.push([`${wm.name} 논문 ${mine.size}편`,p=>mine.has(p)]) }
+  document.getElementById('filters').innerHTML=groups.map((g,i)=>`<button type="button" data-i="${i}">${g[0]}</button>`).join('');
+  show(wm?groups.length-1:1);
   document.getElementById('pat').innerHTML='<tr><th>구분</th><th>국가</th><th>일자</th><th>번호</th><th>명칭</th></tr>'+patents.map(p=>`<tr><td>${esc(p.kind)}</td><td>${esc(p.country)}</td><td>${esc(p.date)}</td><td>${esc(p.number)}</td><td>${esc(p.title)}</td></tr>`).join('');
 }).catch(e=>{ console.error(e); document.getElementById('pubs').textContent='데이터를 불러오지 못했습니다.' });
 </script>
