@@ -88,9 +88,9 @@ a.chip:hover{color:var(--ink)}
 .tl li{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
 .tl li b{font-size:13px;color:var(--accent)}
 .mtl{margin-top:8px}.mtl li{display:block;padding:2px 0;border:0;font-size:13px;line-height:1.5;color:var(--sub)}.mtl li b{margin-right:6px}
-.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px}
-.member{display:grid;grid-template-columns:108px 1fr;gap:16px;align-items:start}
-.member .photo{width:108px;font-size:30px;border-radius:12px}
+.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));gap:24px}
+.member{display:grid;grid-template-columns:162px 1fr;gap:18px;align-items:start}
+.member .photo{width:162px;font-size:44px;border-radius:12px}
 .member h4{margin:0;font-size:17px}
 .member .en{font-size:13px;color:var(--sub);margin-left:4px}
 .member .role{font-size:14px;color:var(--ink)}
@@ -186,3 +186,4 @@ ol.pubs a.doi{font-size:13px;margin-left:6px;color:var(--accent)}
 .crumb{margin:0 0 10px;font-size:14px}.crumb a{color:rgba(255,255,255,.7);text-decoration:none}.crumb a:hover{color:#fff}
 .fig{margin:18px 0;padding:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}.fig svg{display:block;width:100%;height:auto}.fig figcaption{margin-top:8px;font-size:13px;color:var(--sub)}
 .chip.pub{background:#fff;border:1px solid var(--accent);color:var(--accent);font-weight:600}
+@media (max-width:600px){.member{grid-template-columns:104px 1fr;gap:14px}.member .photo{width:104px;font-size:28px}}
