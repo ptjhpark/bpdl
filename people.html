@@ -75,12 +75,15 @@ Promise.all([load('members'),load('alumni'),load('papers').catch(()=>[])]).then(
       // 한 줄에 하나씩: 현재 과정(서강대 기계공학과, since~), 그다음 받은 학위(Ph.D.→M.S.→B.S.). 학위 칸은 '학교 학과 · 연월'
       const cur={연구교수:'연구교수',연구원:'연구원',박사과정:'Ph.D.',석사과정:'M.S.',학부연구생:'B.S.'}[g];
       const tl=[m.since&&cur&&[cur,`서강대학교 기계공학과 · ${m.since}~`],...[[m.degree_phd,'Ph.D.'],[m.degree_ms,'M.S.'],[m.degree_bs,'B.S.']].filter(x=>x[0]).map(([d,l])=>[l,d])].filter(Boolean);
+      // 카드에는 약력(학위·이메일)만, 연구·과제·논문은 +More를 눌러 펼침
+      const rs=(m.research||'').split(' · ').filter(Boolean);
+      const more=[rs.length&&`<ul class="res">${rs.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`,
+        tp.length&&`<div class="chips">${tp.map(([t,h])=>`<a class="chip" href="${h}">${t} →</a>`).join('')}</div>`,
+        np&&`<div class="chips"><a class="chip pub" href="pubs.html?who=${encodeURIComponent(m.name)}#papers">논문 ${np}편 →</a></div>`].filter(Boolean).join('');
       return `<div class="member">${ph}<div><h4>${esc(m.name)}<span class="en">${esc(m.name_en)}</span></h4>
         <div class="role">${esc(m.role)}${m.note?' · '+esc(m.note):''}</div>
-        <ul class="res">${(m.research||'').split(' · ').filter(Boolean).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
-        ${tp.length?`<div class="chips" style="margin-top:6px">${tp.map(([t,h])=>`<a class="chip" href="${h}">${t} →</a>`).join('')}</div>`:''}
-        ${np?`<div class="chips" style="margin-top:6px"><a class="chip pub" href="pubs.html?who=${encodeURIComponent(m.name)}#papers">논문 ${np}편 →</a></div>`:''}
-        ${tl.length?`<ul class="tl mtl">${tl.map(([y,t])=>`<li><b>${esc(y)}</b><span>${esc(t)}</span></li>`).join('')}</ul>`:''}<div class="meta">${mailLink(m.email)}</div></div></div>`;
+        ${tl.length?`<ul class="tl mtl">${tl.map(([y,t])=>`<li><b>${esc(y)}</b><span>${esc(t)}</span></li>`).join('')}</ul>`:''}<div class="meta">${mailLink(m.email)}</div>
+        ${more?`<details class="more-box"><summary>+ More</summary>${more}</details>`:''}</div></div>`;
     }).join('')+'</div>';
   }).join('');
 
