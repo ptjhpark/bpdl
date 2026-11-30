@@ -31,6 +31,9 @@ function parseCSV(text){
   row.push(f); if(row.some(v=>v!=='')) rows.push(row);
   const [h,...body]=rows; return body.map(r=>Object.fromEntries(h.map((k,j)=>[k.trim(),(r[j]||'').trim()])));
 }
+// 구성원 영문 이름(name_en, 여러 표기는 ;로 구분)으로 그 사람의 논문 찾기. 띄어쓰기·하이픈·대소문자 무시
+const authorKey = s => s.toLowerCase().replace(/[^a-z]/g,'');
+const papersOf = (m, papers) => { const keys=(m.name_en||'').split(';').map(authorKey).filter(Boolean); return keys.length ? papers.filter(p=>(p.citation||'').split(/,\s*/).some(a=>keys.includes(authorKey(a)))) : [] };
 const getText = url => fetch(url).then(r=>{ if(!r.ok) throw new Error(url); return r.text() });
 // 시트가 비공개로 바뀌면 로그인 HTML이 오므로 '<'로 시작하면 CSV로 대체
 const load = name => (CONFIG.sheet ? getText(`https://docs.google.com/spreadsheets/d/${CONFIG.sheet}/gviz/tq?tqx=out:csv&sheet=${name}`).then(t=>t.trimStart().startsWith('<')?null:t).catch(()=>null) : Promise.resolve(null))

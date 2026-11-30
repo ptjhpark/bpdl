@@ -185,3 +185,4 @@ ol.pubs a.doi{font-size:13px;margin-left:6px;color:var(--accent)}
 @media (min-width:861px) and (max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}}
 .crumb{margin:0 0 10px;font-size:14px}.crumb a{color:rgba(255,255,255,.7);text-decoration:none}.crumb a:hover{color:#fff}
 .fig{margin:18px 0;padding:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}.fig svg{display:block;width:100%;height:auto}.fig figcaption{margin-top:8px;font-size:13px;color:var(--sub)}
+.chip.pub{background:#fff;border:1px solid var(--accent);color:var(--accent);font-weight:600}
