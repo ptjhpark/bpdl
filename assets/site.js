@@ -64,7 +64,7 @@ function watchCounts(root=document){
   const ft=document.createElement('footer');
   ft.innerHTML=`<div class="wrap"><b>Biomimetics &amp; Physical AI Device Lab (BPDL)</b><br>
     서강대학교 기계공학과 · 04107 서울특별시 마포구 백범로 35<br>
-    교수실 리치과학관 R615 (02-705-8638) · 실험실 아담샬관 AS407 (02-706-8280) · ${mailLink(CONFIG.profEmail)}<br>
+    교수실 리치과학관 R615 (02-705-8638) · 연구실 아담샬관 AS407 (02-706-8280) · 실험실 포스코프란치스코관 F204 · ${mailLink(CONFIG.profEmail)}<br>
     <a href="https://map.naver.com/p/search/%EC%84%9C%EA%B0%95%EB%8C%80%ED%95%99%EA%B5%90%20%EB%A6%AC%EC%B9%98%EA%B3%BC%ED%95%99%EA%B4%80">오시는 길(네이버 지도)</a> · <a href="join.html#privacy">개인정보 처리방침</a> · <a href="https://me.sogang.ac.kr/ko/faculty/12">기계공학과 교수 소개</a></div>`;
   document.body.append(ft);
   document.querySelectorAll('[data-mail]').forEach(el=>el.innerHTML=mailLink(el.dataset.mail==='prof'?CONFIG.profEmail:el.dataset.mail));
