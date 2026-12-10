@@ -142,8 +142,9 @@ form.addEventListener('submit',async ev=>{
     // shortcut: no-cors라 구글 폼 저장 성공 여부는 알 수 없음(네트워크 오류만 잡힘). 확인이 필요해지면 Apps Script 웹앱으로 바꿀 것
     await fetch(CONFIG.applyForm.replace(/viewform.*$/,'formResponse'),{method:'POST',mode:'no-cors',body:new URLSearchParams(data)});
   }catch(e){ sb.disabled=false; sb.textContent='제출하고 교수님께 메일 보내기'; alert('제출에 실패했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'); return }
-  const to=mail(CONFIG.profEmail), su=`[BPDL 지원] ${g('이름')} / ${g('지원 과정')}`;
+  const to='pjh200106@sogang.ac.kr', su=`[BPDL 지원] ${g('이름')} / ${g('지원 과정')}`;
   const body=`이승엽 교수님께,\n\nBPDL 연구실 지원서를 제출했습니다. 지원 내용은 아래와 같습니다.\n\n`+rows.map(([t,v])=>`■ ${t}\n${v||'-'}`).join('\n\n')+`\n\n${g('이름')} 드림`;
+  // 테스트 중: 받는 주소 임시 지정. 확정되면 위 to를 mail(CONFIG.profEmail)로 되돌릴 것
   const q=encodeURIComponent;
   document.getElementById('m-gmail').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${q(to)}&su=${q(su)}&body=${q(body)}`;
   document.getElementById('m-outlook').href=`https://outlook.office.com/mail/deeplink/compose?to=${q(to)}&subject=${q(su)}&body=${q(body)}`;
