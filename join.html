@@ -104,12 +104,14 @@
  </form>
  <div id="apply-done" class="card">
   <h3 style="margin:0">지원서가 접수되었습니다.</h3>
-  <p>마지막으로 아래에서 쓰는 메일을 골라 요약본을 교수님께 보내 주세요. 내용이 채워진 메일 창에서 <b>보내기</b>만 누르면 됩니다.</p>
+  <p>마지막으로 아래 요약본을 쓰시는 메일로 교수님께 보내 주세요. 받는 사람·제목·본문 옆의 <b>복사</b>를 눌러 메일 쓰기 창에 붙여넣으면 됩니다.</p>
+  <p style="margin:12px 0 4px"><b>받는 사람</b> <span id="m-to"></span> <button class="btn line" type="button" data-copy="m-to" style="padding:2px 10px;font-size:13px">복사</button></p>
+  <p style="margin:4px 0"><b>제목</b> <span id="m-su"></span> <button class="btn line" type="button" data-copy="m-su" style="padding:2px 10px;font-size:13px">복사</button></p>
+  <p style="margin:8px 0 4px"><b>본문</b> <button class="btn line" type="button" data-copy="m-body" style="padding:2px 10px;font-size:13px">복사</button></p>
+  <textarea id="m-body" readonly rows="10" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px"></textarea>
   <div class="btns">
-   <a class="btn" id="m-gmail" target="_blank" rel="noopener">Gmail로 보내기</a>
-   <a class="btn line" id="m-outlook" target="_blank" rel="noopener">Outlook으로 보내기</a>
+   <a class="btn" id="m-gmail" href="https://mail.google.com/mail/u/0/#inbox?compose=new" target="_blank" rel="noopener">Gmail 열기 (본문 자동 복사)</a>
    <a class="btn line" id="m-app">기본 메일앱으로 보내기</a>
-   <button class="btn line" type="button" id="m-copy">내용 복사</button>
   </div>
   <p class="muted" id="m-copy-note" style="font-size:14px"></p>
  </div>
@@ -146,10 +148,13 @@ form.addEventListener('submit',async ev=>{
   const body=`이승엽 교수님께,\n\nBPDL 연구실 지원서를 제출했습니다. 지원 내용은 아래와 같습니다.\n\n`+rows.map(([t,v])=>`■ ${t}\n${v||'-'}`).join('\n\n')+`\n\n${g('이름')} 드림`;
   // 테스트 중: 받는 주소 임시 지정. 확정되면 위 to를 mail(CONFIG.profEmail)로 되돌릴 것
   const q=encodeURIComponent;
-  document.getElementById('m-gmail').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${q(to)}&su=${q(su)}&body=${q(body)}`;
-  document.getElementById('m-outlook').href=`https://outlook.office.com/mail/deeplink/compose?to=${q(to)}&subject=${q(su)}&body=${q(body)}`;
+  // Gmail의 작성창 미리채우기 주소(view=cm)는 일부 크롬에서 빈 파일로 받아져서 쓰지 않음. 대신 복사해 붙여넣게 함
+  document.getElementById('m-to').textContent=to; document.getElementById('m-su').textContent=su; document.getElementById('m-body').value=body;
   document.getElementById('m-app').href=`mailto:${to}?subject=${q(su)}&body=${q(body)}`;
-  document.getElementById('m-copy').onclick=()=>navigator.clipboard.writeText(`받는 사람: ${to}\n제목: ${su}\n\n${body}`).then(()=>document.getElementById('m-copy-note').textContent=`복사했습니다. 쓰시는 메일에서 ${to}로 붙여넣어 보내 주세요.`);
+  const note=m=>document.getElementById('m-copy-note').textContent=m;
+  const copy=(v,m)=>navigator.clipboard.writeText(v).then(()=>note(m),()=>note('자동 복사가 안 됩니다. 위 내용을 직접 선택해 복사해 주세요.'));
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{ const el=document.getElementById(b.dataset.copy); copy(el.value??el.textContent,'복사했습니다. 메일 쓰기 창에 붙여넣어 주세요.') });
+  document.getElementById('m-gmail').onclick=()=>copy(body,`본문을 복사했습니다. 열린 Gmail 쓰기 창에 받는 사람 ${to}, 제목을 넣고 본문에 붙여넣어 보내 주세요.`);
   form.style.display='none'; const done=document.getElementById('apply-done'); done.style.display='block'; done.scrollIntoView({behavior:'smooth',block:'center'});
 });
 document.getElementById('officer').innerHTML=CONFIG.privacyOfficer?esc(CONFIG.privacyOfficer):'이승엽 교수 ('+mailLink(CONFIG.profEmail)+')';
