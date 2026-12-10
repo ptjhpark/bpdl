@@ -62,6 +62,165 @@
 <section id="apply"><div class="wrap">
  <div class="band">
   <div><h3 style="margin:0">지원서 작성</h3><p id="apply-note">해석으로 예측하고 실험으로 검증하는 공학 연구의 기본기를 다집니다.</p></div>
+  <a class="btn" id="apply-btn" href="#apply-form">지원서 작성하기</a>
+ </div>
+ <style>
+  #apply-form{display:grid;gap:18px;max-width:720px;margin:28px 0}
+  #apply-form label>b,#apply-form legend{display:block;font-weight:700;margin-bottom:6px}
+  #apply-form input[type=text],#apply-form input[type=email],#apply-form textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--card)}
+  #apply-form fieldset{border:0;padding:0;margin:0}
+  #apply-form fieldset label{display:block;font-weight:400}
+  #apply-done{display:none;max-width:720px;margin:28px 0}
+  #apply-done .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+ </style>
+ <form id="apply-form">
+  <label><b>이름 *</b><input type="text" name="entry.423354863" required></label>
+  <label><b>이메일 *</b><input type="email" name="entry.400739380" required></label>
+  <label><b>학교 · 학과 · 학년 *</b><input type="text" name="entry.1172865914" required placeholder="예: 서강대학교 기계공학과 3학년"></label>
+  <fieldset><legend>지원 과정 *</legend>
+   <label><input type="radio" name="entry.1306669296" value="학부연구생" required> 학부연구생</label>
+   <label><input type="radio" name="entry.1306669296" value="URECA"> URECA</label>
+   <label><input type="radio" name="entry.1306669296" value="석사과정"> 석사과정</label>
+   <label><input type="radio" name="entry.1306669296" value="박사과정"> 박사과정</label>
+   <label><input type="radio" name="entry.1306669296" value="석박사 통합과정"> 석박사 통합과정</label>
+   <label><input type="radio" name="entry.1306669296" value="학연과정"> 학연과정</label>
+  </fieldset>
+  <fieldset id="interest"><legend>관심 연구 분야 * (여러 개 선택 가능)</legend>
+   <label><input type="checkbox" name="entry.1183490160" value="비선형 강성 · 구조 설계 (진동·충격·피킹 팁·최적설계)"> 비선형 강성 · 구조 설계 (진동·충격·피킹 팁·최적설계)</label>
+   <label><input type="checkbox" name="entry.1183490160" value="로봇"> 로봇</label>
+   <label><input type="checkbox" name="entry.1183490160" value="AI 비전"> AI 비전</label>
+   <label><input type="checkbox" name="entry.1183490160" value="나노버블 · 환경"> 나노버블 · 환경</label>
+   <label><input type="checkbox" name="entry.1183490160" value="아직 정하지 않음"> 아직 정하지 않음</label>
+  </fieldset>
+  <label><b>희망 시작 시기</b><input type="text" name="entry.1169352220" placeholder="예: 2027년 1월"></label>
+  <fieldset><legend>랩미팅 참관 *</legend>
+   <label><input type="radio" name="entry.1720373655" value="참석 희망 — 12월 15일(화) 17:00, 기계공학과 회의실" required> 참석 희망 — 12월 15일(화) 17:00, 기계공학과 회의실</label>
+   <label><input type="radio" name="entry.1720373655" value="이번에는 어려움 (다음 랩미팅 참관 희망)"> 이번에는 어려움 (다음 랩미팅 참관 희망)</label>
+   <label><input type="radio" name="entry.1720373655" value="참관 희망하지 않음"> 참관 희망하지 않음</label>
+  </fieldset>
+  <label><b>지원 동기 · 자기소개 *</b><textarea name="entry.739445506" rows="6" required></textarea></label>
+  <label><input type="checkbox" name="entry.309813222" value="동의합니다" required> 아래 개인정보 수집·이용에 동의합니다 *</label>
+  <div><button class="btn" type="submit">제출하고 교수님께 메일 보내기</button></div>
+ </form>
+ <div id="apply-done" class="card">
+  <h3 style="margin:0">지원서가 접수되었습니다.</h3>
+  <p>마지막으로 아래에서 쓰는 메일을 골라 요약본을 교수님께 보내 주세요. 내용이 채워진 메일 창에서 <b>보내기</b>만 누르면 됩니다.</p>
+  <div class="btns">
+   <a class="btn" id="m-gmail" target="_blank" rel="noopener">Gmail로 보내기</a>
+   <a class="btn line" id="m-outlook" target="_blank" rel="noopener">Outlook으로 보내기</a>
+   <a class="btn line" id="m-app">기본 메일앱으로 보내기</a>
+   <button class="btn line" type="button" id="m-copy">내용 복사</button>
+  </div>
+  <p class="muted" id="m-copy-note" style="font-size:14px"></p>
+ </div>
+ <div class="notice" id="privacy">
+  <b>개인정보 수집·이용 안내</b><br>
+  · 수집 항목: 이름, 이메일, 학교·학과·학년, 지원 과정, 관심 연구 분야, 희망 시작 시기, 랩미팅 참관 희망 여부, 지원 동기<br>
+  · 이용 목적: 연구실 지원자 검토 및 지도교수 면담 안내<br>
+  · 보유 기간: 선발 절차 종료 후 1년 (이후 지체 없이 파기)<br>
+  · 처리 위탁 및 국외 이전: 지원서는 Google LLC(미국)의 Google Forms에 저장되며, 제출 후 지원자가 직접 지도교수 이메일로 요약본을 보냅니다.<br>
+  · 동의를 거부할 수 있으며, 거부 시 지원서 접수가 불가합니다.<br>
+  · 개인정보 관련 문의: <span id="officer"></span>
+ </div>
+</div></section>
+
+<script src="assets/site.js"></script>
+<script>
+const btn=document.getElementById('apply-btn');
+const form=document.getElementById('apply-form');
+if(!CONFIG.applyForm){ form.remove(); btn.removeAttribute('href'); btn.style.opacity=.6; document.getElementById('apply-note').innerHTML='지원서 양식을 준비 중입니다. 그전에는 '+mailLink(CONFIG.profEmail)+'로 문의해 주세요.' }
+form.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  if(!form.querySelector('#interest input:checked')){ alert('관심 연구 분야를 하나 이상 골라 주세요.'); return }
+  const data=new FormData(form), sb=form.querySelector('button'); sb.disabled=true; sb.textContent='제출 중…';
+  // 폼 질문 제목 = 각 칸의 제목. 메일 본문은 제출 내용 그대로 정리
+  const rows=[...form.querySelectorAll('label>b,legend')].map(t=>{ const box=t.closest('label,fieldset');
+    const v=[...box.querySelectorAll('input,textarea')].filter(i=>!/radio|checkbox/.test(i.type)||i.checked).map(i=>i.value).join(', ');
+    return [t.textContent.replace(/ \*.*$/,''),v] });
+  const g=k=>(rows.find(r=>r[0].startsWith(k))||['',''])[1];
+  try{
+    // shortcut: no-cors라 구글 폼 저장 성공 여부는 알 수 없음(네트워크 오류만 잡힘). 확인이 필요해지면 Apps Script 웹앱으로 바꿀 것
+    await fetch(CONFIG.applyForm.replace(/viewform.*$/,'formResponse'),{method:'POST',mode:'no-cors',body:new URLSearchParams(data)});
+  }catch(e){ sb.disabled=false; sb.textContent='제출하고 교수님께 메일 보내기'; alert('제출에 실패했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'); return }
+  const to=mail(CONFIG.profEmail), su=`[BPDL 지원] ${g('이름')} / ${g('지원 과정')}`;
+  const body=`이승엽 교수님께,\n\nBPDL 연구실 지원서를 제출했습니다. 지원 내용은 아래와 같습니다.\n\n`+rows.map(([t,v])=>`■ ${t}\n${v||'-'}`).join('\n\n')+`\n\n${g('이름')} 드림`;
+  const q=encodeURIComponent;
+  document.getElementById('m-gmail').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${q(to)}&su=${q(su)}&body=${q(body)}`;
+  document.getElementById('m-outlook').href=`https://outlook.office.com/mail/deeplink/compose?to=${q(to)}&subject=${q(su)}&body=${q(body)}`;
+  document.getElementById('m-app').href=`mailto:${to}?subject=${q(su)}&body=${q(body)}`;
+  document.getElementById('m-copy').onclick=()=>navigator.clipboard.writeText(`받는 사람: ${to}\n제목: ${su}\n\n${body}`).then(()=>document.getElementById('m-copy-note').textContent=`복사했습니다. 쓰시는 메일에서 ${to}로 붙여넣어 보내 주세요.`);
+  form.style.display='none'; const done=document.getElementById('apply-done'); done.style.display='block'; done.scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('officer').innerHTML=CONFIG.privacyOfficer?esc(CONFIG.privacyOfficer):'이승엽 교수 ('+mailLink(CONFIG.profEmail)+')';
+load('alumni').then(a=>{ const pct=Math.round(a.filter(x=>x.category==='대기업').length/a.length*100);
+  document.getElementById('career').innerHTML=`졸업생 ${a.length}명 중 ${pct}%가 대기업 연구개발 부서로 갔습니다. <a href="people.html#alumni">진로 보기</a>` });
+</script>
+</body>
+</html>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="학부연구생·URECA·석사·박사·학연과정 모집. 등록금 전액 지원, 인건비, 전문연구요원.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BPDL · 서강대학교 이승엽 교수 연구실">
+<meta property="og:title" content="지원 안내 · BPDL">
+<meta property="og:description" content="학부연구생·URECA·석사·박사·학연과정 모집. 등록금 전액 지원, 인건비, 전문연구요원.">
+<meta property="og:url" content="https://bpdl.sogang.ac.kr/join.html">
+<meta property="og:image" content="https://bpdl.sogang.ac.kr/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+<title>지원 안내 · BPDL</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="page-hero"><div class="wrap">
+ <h1>지원 안내</h1>
+ <p>학부연구생, URECA, 연구프로젝트·창의적종합설계, 석사·박사·학연과정 학생을 모집합니다. 대학원생은 <b style="color:#fff">등록금 전액 지원과 인건비</b>를 받습니다.</p>
+</div></div>
+
+<section><div class="wrap">
+ <h2>지원 조건</h2>
+ <div class="grid g3" style="margin-top:20px">
+  <div class="card"><h3>등록금 전액 지원 · 인건비</h3><p>대학원생 등록금을 전액 지원하고, 인건비를 지급합니다.</p></div>
+  <div class="card"><h3>전문연구요원</h3><p>병역특례로 연구하며 복무할 수 있습니다. 현재 재실자 중에도 복무 중인 학생이 있습니다.</p></div>
+  <div class="card"><h3>석사 2년 졸업</h3><p>2년 동안 성실히 연구하면 졸업할 수 있도록 지도합니다.</p></div>
+  <div class="card"><h3>학회 참가비 지원</h3><p>학부연구생을 포함해 학회 참가비를 전액 지원합니다.</p></div>
+  <div class="card"><h3>산업 과제</h3><p>LG전자 제진 과제, 국산화 과제 등 실제 제품으로 이어지는 과제에 참여합니다.</p></div>
+  <div class="card"><h3>졸업 후 진로</h3><p id="career">졸업생 대부분이 대기업 연구개발 부서로 갔습니다. <a href="people.html#alumni">진로 보기</a></p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>참여 방법</h2>
+ <div class="scroll" style="margin-top:16px"><table>
+  <tr><th>과정</th><th>내용</th></tr>
+  <tr><td>학부연구생 · URECA</td><td>진행 중인 과제에서 설계·제작·실험을 맡습니다. 학회 발표 기회가 있습니다.</td></tr>
+  <tr><td>연구프로젝트 · 창의적종합설계</td><td>연구실 주제로 수업 과제를 수행하고 학점을 받습니다.</td></tr>
+  <tr><td>석사 · 박사 · 학연과정</td><td>석사, 박사, 생산기술연구원 학연과정으로 진학할 수 있습니다.</td></tr>
+ </table></div>
+ <h3 style="margin-top:34px">연구실 생활</h3>
+ <div class="scroll" style="margin-top:12px"><table>
+  <tr><th>랩미팅</th><td>매주 1회, 개인 발표는 최소 2주에 1회</td></tr>
+  <tr><th>위치</th><td>교수실 리치과학관 R615 · 연구실 아담샬관 AS407 · 실험실 포스코프란치스코관 F204</td></tr>
+ </table></div>
+</div></section>
+
+<section><div class="wrap faq">
+ <h2>자주 묻는 질문</h2>
+ <details><summary>몇 학년부터 참여할 수 있나요?</summary><p>학년 제한은 없습니다. 동역학이나 진동 과목을 들었다면 실험에 바로 참여하기 쉽습니다.</p></details>
+ <details><summary>코딩이나 AI를 잘 몰라도 되나요?</summary><p>괜찮습니다. 진동·충격 연구는 설계, 제작, 실험이 중심이고 AI는 필요할 때 함께 배웁니다.</p></details>
+ <details><summary>로봇 연구를 하고 싶어요.</summary><p>6자유도 로봇팔과 로봇핸드를 실제로 구동할 수 있습니다. 로봇 연구 주제는 이제 세우는 단계라 초기 멤버로 방향을 함께 정할 수 있습니다.</p></details>
+ <details><summary>지원 전에 연구실을 볼 수 있나요?</summary><p>네. 랩미팅은 매주 화요일 17:00, 기계공학과 회의실에서 합니다. 지원서에서 가장 가까운 랩미팅 참석 여부를 고르면 이메일로 안내드립니다. (일정은 바뀔 수 있습니다)</p></details>
+</div></section>
+
+<section id="apply"><div class="wrap">
+ <div class="band">
+  <div><h3 style="margin:0">지원서 작성</h3><p id="apply-note">해석으로 예측하고 실험으로 검증하는 공학 연구의 기본기를 다집니다.</p></div>
   <a class="btn" id="apply-btn" href="#apply">지원서 작성하기</a>
  </div>
  <div class="notice" id="privacy">
